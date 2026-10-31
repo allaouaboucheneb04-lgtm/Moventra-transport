@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Espace employé | Moventra Transport</title>
+  <link rel="icon" href="logo.jpeg">
+  <link rel="stylesheet" href="style.css?v=audit-20261029">
+  <link rel="stylesheet" href="admin.css?v=audit-20261029">
+  <link rel="manifest" href="admin-manifest.json">
+  <link rel="apple-touch-icon" href="logo.jpeg">
+  <meta name="theme-color" content="#006bd6">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Moventra Admin">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body class="adminBody">
+  <header class="adminTop">
+    <div class="adminBrand">
+      <img src="logo.jpeg" alt="Moventra Transport">
+      <div>
+        <strong>Espace employé</strong>
+        <span id="employeeEmail">Chargement...</span>
+      </div>
+    </div>
+    <a href="historique.html" class="smallBtn ok">Historique</a>
+    <button id="enableNotificationsBtn" class="smallBtn">🔔 Notifications</button>
+      <a href="/push-debug.html" class="smallBtn">Test push</a>
+    <button id="logoutBtn" class="smallBtn danger">Déconnexion</button>
+  </header>
+
+  <main class="adminMain">
+    <section class="adminHero">
+      <span class="adminBadge">Mes travaux</span>
+      <h1>Travaux assignés</h1>
+      <p>Vous voyez seulement les travaux qui vous sont assignés.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panelHead">
+        <div>
+          <span class="adminBadge">Liste</span>
+          <h2>Mes tâches</h2>
+        </div>
+        <button id="refreshTasks" class="smallBtn">Rafraîchir</button>
+      </div>
+      <div id="tasksList" class="cardsList"></div>
+    </section>
+<section class="panel"><h2>Mon profil</h2><div id="profileView"><p>Nom : <span id="viewName"></span></p><p>Téléphone : <span id="viewPhone"></span></p><p>Adresse : <span id="viewAddress"></span></p><p>Transport : <span id="viewTransport"></span></p><p>Zone : <span id="viewZone"></span></p><p>Disponibilités : <span id="viewAvailability"></span></p></div><button id="editProfileBtn" class="smallBtn">Modifier mon profil</button><form id="profileForm" style="display:none"><label>Nom<input id="profileName" type="text" maxlength="300"></label><label>Téléphone<input id="profilePhone" type="tel" maxlength="300"></label><label>Adresse<input id="profileAddress" type="text" maxlength="300"></label><label>Transport<input id="profileTransport" type="text" maxlength="300"></label><label>Zone<input id="profileZone" type="text" maxlength="300"></label><label>Disponibilités<input id="profileAvailability" type="text" maxlength="300"></label><label>Note<textarea id="profileNote" maxlength="2000"></textarea></label><button type="submit" class="smallBtn">Enregistrer</button><button type="button" id="cancelProfileBtn" class="smallBtn">Annuler</button><p id="profileStatus" role="status"></p></form></section>
+  <p id="notificationStatus" class="notificationStatus"></p>
+
+<div class="installHint">
+  📲 Pour l’utiliser comme une app : Safari/Chrome → Partager → Ajouter à l’écran d’accueil.
+</div>
+
+</main>
+
+  <script type="module" src="employe.js?v=audit-20261029"></script>
+<script src="pwa.js?v=audit-20261029"></script>
+
+
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script src="push.js?v=audit-20261029" defer></script>
+</body>
+</html>

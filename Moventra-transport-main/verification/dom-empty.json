@@ -1,0 +1,122 @@
+{
+  "populated": false,
+  "checks": 12,
+  "results": [
+    {
+      "page": "404.html",
+      "errors": []
+    },
+    {
+      "page": "admin.html",
+      "errors": []
+    },
+    {
+      "page": "airbnb.html",
+      "errors": []
+    },
+    {
+      "page": "bureaux.html",
+      "errors": []
+    },
+    {
+      "page": "calendrier.html",
+      "errors": []
+    },
+    {
+      "page": "clients.html",
+      "errors": []
+    },
+    {
+      "page": "commerces.html",
+      "errors": []
+    },
+    {
+      "page": "confirmation.html",
+      "errors": []
+    },
+    {
+      "page": "construction.html",
+      "errors": []
+    },
+    {
+      "page": "debug.html",
+      "errors": []
+    },
+    {
+      "page": "devis.html",
+      "errors": []
+    },
+    {
+      "page": "dispatch.html",
+      "errors": []
+    },
+    {
+      "page": "employe.html",
+      "errors": []
+    },
+    {
+      "page": "employes.html",
+      "errors": []
+    },
+    {
+      "page": "facturation.html",
+      "errors": []
+    },
+    {
+      "page": "grand-menage.html",
+      "errors": []
+    },
+    {
+      "page": "historique.html",
+      "errors": []
+    },
+    {
+      "page": "index.html",
+      "errors": []
+    },
+    {
+      "page": "invite.html",
+      "errors": []
+    },
+    {
+      "page": "login.html",
+      "errors": []
+    },
+    {
+      "page": "notification-test.html",
+      "errors": []
+    },
+    {
+      "page": "onesignal-check.html",
+      "errors": []
+    },
+    {
+      "page": "parametres.html",
+      "errors": []
+    },
+    {
+      "page": "promotions.html",
+      "errors": []
+    },
+    {
+      "page": "push-debug.html",
+      "errors": []
+    },
+    {
+      "page": "reset-cache.html",
+      "errors": []
+    },
+    {
+      "page": "residentiel.html",
+      "errors": []
+    },
+    {
+      "page": "soumissions.html",
+      "errors": []
+    },
+    {
+      "page": "webhook-test.html",
+      "errors": []
+    }
+  ]
+}

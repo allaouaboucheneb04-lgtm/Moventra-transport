@@ -1,0 +1,14 @@
+{
+  "name": "moventra-site",
+  "private": true,
+  "scripts": {
+    "test": "node tests/static.cjs && node --experimental-vm-modules tests/audit.cjs && POPULATED=1 node --experimental-vm-modules tests/audit.cjs",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "acorn": "8.19.0",
+    "jsdom": "30.1.3",
+    "playwright": "1.62.1",
+    "html2pdf.js": "0.10.2"
+  }
+}

@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function profileExists() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)); }
+    function hasRole(role) { return profileExists() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('active', true) == true; }
+    function isAdmin() { return hasRole('admin'); }
+    function isEmployee() { return hasRole('employe'); }
+    function own(uid) { return signedIn() && request.auth.uid == uid; }
+    function validInvite(code) {
+      return exists(/databases/$(database)/documents/invites/$(code))
+        && get(/databases/$(database)/documents/invites/$(code)).data.email == request.auth.token.email
+        && get(/databases/$(database)/documents/invites/$(code)).data.status == 'pending';
+    }
+    match /users/{uid} {
+      allow read: if own(uid) || isAdmin();
+      allow create: if isAdmin() || (own(uid) && request.resource.data.role == 'employe'
+        && request.resource.data.active == true && request.resource.data.email == request.auth.token.email
+        && request.resource.data.keys().hasOnly(['name','email','role','active','inviteCode','createdAt'])
+        && validInvite(request.resource.data.inviteCode)
+        && getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.uid == uid
+        && getAfter(/databases/$(database)/documents/invites/$(request.resource.data.inviteCode)).data.status == 'accepted');
+      allow update: if isAdmin() || (own(uid) && isEmployee() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','phone','address','transport','zone','availability','employeeNote','profileUpdatedAt','oneSignalId','oneSignalUpdatedAt']));
+      allow delete: if isAdmin();
+    }
+    match /invites/{code} {
+      // Possession of a random invitation URL permits one document lookup, never enumeration.
+      allow get: if true;
+      allow list, create, delete: if isAdmin();
+      allow update: if isAdmin() || (signedIn() && validInvite(code)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','acceptedAt','uid'])
+        && request.resource.data.status == 'accepted' && request.resource.data.uid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.inviteCode == code);
+    }
+    match /demandes_soumission/{id} {
+      allow create: if isAdmin() || (request.resource.data.status == 'nouveau'
+        && request.resource.data.source == 'site_moventra'
+        && request.resource.data.nom is string && request.resource.data.nom.size() > 0
+        && request.resource.data.telephone is string && request.resource.data.telephone.size() > 0
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasOnly(['name','phone','email','service','address','destination','date','propertyType','startFloor','endFloor','startElevator','endElevator','rooms','doorDistance','inventoryOther','message','inventory','inventoryEstimate','nom','telephone','courriel','depart','typeLogement','etageDepart','etageArrivee','details','status','source','estimationNumber','createdAt']));
+      allow read, update, delete: if isAdmin();
+    }
+    match /taches/{id} {
+      allow read: if isAdmin() || (isEmployee() && resource.data.employeeId == request.auth.uid);
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (isEmployee() && resource.data.employeeId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','notes','updatedAt','completedAt'])
+        && request.resource.data.status in ['en cours','terminé']
+        && resource.data.status != 'terminé');
+    }
+    match /travaux/{id} { allow read, write: if isAdmin(); }
+    match /utilisateurs/{uid} { allow read: if own(uid) || isAdmin(); allow write: if isAdmin(); }
+    match /employes/{uid} { allow read, write: if isAdmin(); }
+    match /notification_tokens/{uid} { allow read, write: if own(uid) || isAdmin(); }
+    match /{name}/{id} {
+      allow read, write: if name in ['factures','devis','parametres','promotions','historique','notifications','clients'] && isAdmin();
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
