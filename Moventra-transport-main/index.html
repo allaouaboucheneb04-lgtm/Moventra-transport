@@ -19,11 +19,11 @@
 <body>
 <header class="header">
   <a href="#accueil" class="brand"><img src="logo.jpeg" alt="Moventra Transport"><div><strong>MOVENTRA</strong><span>TRANSPORT</span></div></a>
-  <nav class="desktopNav"><a href="#services">Services</a><a href="#apropos">À propos</a><a href="#zones">Zones</a><a href="#soumission">Soumission</a></nav>
+  <nav class="desktopNav"><a href="#services">Services</a><a href="#apropos">À propos</a><a href="#zones">Zones</a><a href="#avis">Avis</a><a href="#soumission">Soumission</a></nav>
   <a class="headerCall" href="tel:4382299722">438-229-9722</a>
   <button class="hamburger" id="openMenu" aria-label="Ouvrir le menu">☰</button>
 </header>
-<nav class="drawer" id="drawer"><button class="close" id="closeMenu">×</button><a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#apropos">À propos</a><a href="#zones">Zones desservies</a><a href="#soumission">Soumission</a><a href="tel:4382299722">Appeler</a></nav>
+<nav class="drawer" id="drawer"><button class="close" id="closeMenu">×</button><a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#apropos">À propos</a><a href="#zones">Zones desservies</a><a href="#avis">Avis clients</a><a href="#soumission">Soumission</a><a href="tel:4382299722">Appeler</a></nav>
 
 <main>
 <section id="accueil" class="hero">
@@ -59,6 +59,8 @@
 <section class="processSection"><div class="sectionHead light"><span>Comment ça fonctionne</span><h2>Simple, rapide et sans stress</h2></div><div class="steps"><div><b>1</b><h3>Demande</h3><p>Remplissez le formulaire ou appelez-nous.</p></div><div><b>2</b><h3>Estimation</h3><p>Nous évaluons le volume, les accès et vos besoins.</p></div><div><b>3</b><h3>Planification</h3><p>Nous confirmons la date et l’équipe nécessaire.</p></div><div><b>4</b><h3>Déménagement</h3><p>Nous transportons vos biens avec soin.</p></div></div></section>
 
 <section id="zones" class="zonesSection"><div><span class="eyebrow dark">Zones desservies</span><h2>Nous nous déplaçons partout dans le Grand Montréal.</h2><p>Montréal, Laval, Rive-Sud, Rive-Nord et secteurs environnants. Contactez-nous aussi pour un transport plus longue distance.</p></div><div class="zonePills"><span>Montréal</span><span>Laval</span><span>Longueuil</span><span>Brossard</span><span>Terrebonne</span><span>Repentigny</span><span>Rive-Sud</span><span>Rive-Nord</span></div></section>
+
+<moventra-reviews id="avis"></moventra-reviews>
 
 <section class="ctaBand"><div><span>Un déménagement à venir?</span><h2>Recevez rapidement votre estimation gratuite.</h2></div><a class="btn white" href="#soumission">Commencer ma demande</a></section>
 
@@ -136,4 +138,5 @@
 <script src="webhook-config.js?v=audit-20261029"></script>
 <script type="module" src="app.js?v=audit-20261029"></script><script src="pwa.js?v=audit-20261029"></script>
 <script>const drawer=document.getElementById('drawer');document.getElementById('openMenu').onclick=()=>drawer.classList.add('open');document.getElementById('closeMenu').onclick=()=>drawer.classList.remove('open');drawer.querySelectorAll('a').forEach(a=>a.onclick=()=>drawer.classList.remove('open'));</script>
+<script defer src="moventra-avis.js?v=20261201-1"></script>
 </body></html>
