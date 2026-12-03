@@ -88,12 +88,93 @@
     }
     @media(prefers-reduced-motion:reduce){#accueil .cinemaBackground video{display:none}.cinemaControl{display:none!important}.serviceCard{transition:none}}
   </style>
+<style id="moventra-luxe">
+/* Luxe: isolated presentation; quote section and application code untouched. */
+.header{position:sticky;top:0;height:80px;background:rgba(255,255,255,.97);border-bottom:1px solid #e8eaf0;backdrop-filter:blur(18px);transition:background .3s,color .3s;z-index:30;gap:clamp(12px,2vw,30px)}
+.header:not(.luxeScrolled){background:rgba(7,21,43,.64);color:white;border-bottom:1px solid #ffffff24}
+.header:not(.luxeScrolled) .brand span{color:#d0bc93}.header:not(.luxeScrolled) .hamburger{color:white}
+.header .brand img{background:white;border-radius:9px}
+.header .headerCall{display:inline-flex;align-items:center;gap:10px;background:#122e56;color:white;font-size:13px;white-space:nowrap;border-radius:6px;box-shadow:none}
+.header:not(.luxeScrolled) .headerCall{background:#f1e7d3;color:#132743}
+.header .headerPhone{font-size:13px;font-weight:750;white-space:nowrap}
+.header .desktopNav a{font-weight:650;font-size:13px}.header:not(.luxeScrolled) .desktopNav a:hover{color:#e9d7b5}
+#accueil.hero{margin-top:-80px;padding-top:158px;min-height:clamp(720px,88vh,940px)}
+#accueil h1{font-size:clamp(47px,6vw,90px);font-weight:750;letter-spacing:-.063em}
+#accueil h1 em{color:#e8d8b9;font-weight:600}
+#accueil .eyebrow:before{background:#d0bc93}#accueil .eyebrow{color:#ebdfc8}
+#accueil .heroButtons .primary{background:#eee1c8;color:#132743;border-radius:6px}#accueil .heroButtons .primary:hover{background:#fff0d4}
+#accueil .heroButtons .ghost{border-radius:6px}
+#accueil .heroBadges span:before{background:#d0bc93}
+.luxeWrap{max-width:1240px;margin:auto;width:100%}
+.luxeKicker{font-size:11px;font-weight:750;letter-spacing:.19em;text-transform:uppercase;color:#79633e;display:block;margin-bottom:14px}
+.luxeSectionHead{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end;margin-bottom:44px}
+.luxeSectionHead h2,.luxeAbout h2,.luxeZones h2{font-size:clamp(34px,4.25vw,58px);line-height:1.04;letter-spacing:-.05em;margin:0;color:#14243c;font-weight:750}
+.luxeSectionHead h2 em,.luxeAbout h2 em,.luxeZones h2 em{font-style:normal;color:#6f829b;font-weight:550}
+.luxeSectionHead p{max-width:360px;color:#52647a;line-height:1.75;margin:0;justify-self:end;font-size:16px}
+.luxeStrip{max-width:1240px;padding:0;margin:0 auto;border:0;box-shadow:none}
+.luxeStrip>div{position:relative;padding:24px 22px 24px 68px;border-right:1px solid #e5e8ed}
+.luxeStrip>div svg{position:absolute;left:24px;top:29px;color:#78623c}
+.luxeStrip strong{font-size:15px}.luxeStrip span{font-size:12px}
+.luxeSection{background:#f5f4f0;padding:96px 6vw}
+.luxeGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;max-width:none}
+.luxeGrid .luxeService{grid-column:span 2;padding:0;border-radius:8px;overflow:hidden;border:1px solid #e1e2df;background:#fff;box-shadow:none;display:flex;flex-direction:column;min-width:0;transition:transform .25s,box-shadow .25s}
+.luxeGrid .luxeService:nth-child(-n+2){grid-column:span 3}
+.luxeService img{display:block;width:100%;height:clamp(170px,19vw,235px);object-fit:cover;filter:saturate(.78);transition:transform .45s}
+.luxeService:nth-child(-n+2) img{height:clamp(200px,23vw,300px)}
+.luxeGrid .luxeService:hover{transform:translateY(-3px);box-shadow:0 18px 36px #13274316;border-color:#d0bc93}
+.luxeServiceBody{padding:24px;display:flex;flex-direction:column;flex:1}
+.luxeIndex{font-size:10px;letter-spacing:.15em;color:#79633e;font-weight:750}
+.luxeService h3{font-size:clamp(18px,2vw,24px);letter-spacing:-.035em;line-height:1.2;margin:10px 0;color:#14243c}
+.luxeService p{margin:0 0 22px;font-size:14px;line-height:1.65}
+.luxeService a{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #e6e8ed;padding-top:15px;margin-top:auto;color:#15345f;font-size:13px;font-weight:750}
+.luxeService a svg{flex:none;color:#8d7241}
+.luxePhotoNote{font-size:11px;color:#657084;margin:12px 0 0;text-align:right}
+.luxeAbout{background:#fff;display:block;padding:100px 6vw}
+.luxeAboutGrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.luxeAboutPhoto{position:relative;min-height:450px;overflow:hidden;border-radius:8px;background:#0f2039}
+.luxeAboutPhoto img{width:100%;height:100%;min-height:450px;position:absolute;inset:0;object-fit:cover;filter:saturate(.78)}
+.luxeAboutPhoto:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#071a34dd)}
+.luxePhotoCaption{position:absolute;z-index:1;bottom:30px;left:27px;right:20px;color:#fff}
+.luxePhotoCaption span{display:block;font-size:10px;letter-spacing:.2em;color:#e9d7b5;margin-bottom:8px}.luxePhotoCaption strong{font-size:clamp(22px,3vw,34px);line-height:1.1;letter-spacing:-.045em}
+.luxeAbout .aboutText>p{font-size:16px;line-height:1.75;margin:22px 0}
+.luxeChecks{grid-template-columns:1fr;gap:10px;margin:24px 0 30px;font-size:14px;font-weight:600}
+.luxeChecks>div{display:flex;align-items:center;gap:10px}.luxeChecks svg{color:#927645;flex:none}
+.btn.luxeDarkBtn{background:#132b4d;color:white;border-radius:6px;gap:24px}
+.luxeProcess{background:#0b1c35;padding:94px 6vw;color:#fff}
+.luxeProcess .luxeKicker{color:#d6c29e}.luxeProcess h2{color:#fff}.luxeProcess h2 em{color:#d9c9ae}.luxeProcess .luxeSectionHead p{color:#c3cddd}
+.luxeSteps{max-width:none;gap:0;border-top:1px solid #ffffff26}
+.luxeSteps>div{background:none;border:0;border-right:1px solid #ffffff26;border-radius:0;padding:26px 22px 10px}
+.luxeSteps>div:first-child{padding-left:0}.luxeSteps>div:last-child{border:0}
+.luxeSteps b{font-size:36px;display:block;width:auto;height:auto;font-weight:400;letter-spacing:-.07em;background:none;color:#e6d4b4}
+.luxeSteps h3{font-size:19px;margin:12px 0 7px}.luxeSteps p{font-size:14px;line-height:1.65;margin:0;color:#c4d0df}
+.luxeZones{display:block;padding:94px 6vw;background:#f5f4f0}
+.luxeZonesGrid{display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(30px,5vw,75px);align-items:center}
+.luxeZones p{font-size:16px;line-height:1.75}
+.luxeCityList{gap:8px}.luxeCityList button{font:650 12px/1.4 inherit;font-family:inherit;font-weight:650;font-size:12px;background:white;border:1px solid #d9dfe5;color:#213955;padding:9px 13px;border-radius:4px;cursor:pointer}
+.luxeCityList button[aria-pressed=true]{background:#122b4d;border-color:#122b4d;color:#fff}
+.luxeMapStatus{font-size:12px!important;color:#536478;margin-top:16px}.luxeMapStatus a{color:#1d467e;text-decoration:underline}
+.luxeMap{min-height:340px;aspect-ratio:600/340;position:relative;background:#102440;border-radius:8px;overflow:hidden;border:1px solid #233b59}
+.luxeMap>svg{position:absolute;inset:0;width:100%;height:100%}
+.luxeMapPin{display:flex;align-items:center;gap:4px;position:absolute;transform:translate(-50%,-50%);background:#102440de;border:1px solid #adc1db55;border-radius:4px;padding:5px 7px;white-space:nowrap;color:white;font:600 clamp(9px,1vw,12px)/1.1 system-ui,sans-serif;cursor:pointer}
+.luxeMapPin span{width:6px;height:6px;background:#cdb68e;border-radius:50%}
+.luxeMapPin[aria-pressed=true]{background:#e9d7b5;color:#102440;border-color:#e9d7b5;z-index:2;box-shadow:0 0 0 4px #d0bc9340}.luxeMapPin[aria-pressed=true] span{background:#102440}
+.luxeMapLegend{position:absolute;bottom:12px;left:14px;font-size:10px;color:#c1ccdc}
+.luxeCta{max-width:1240px;margin:55px auto 75px;width:calc(100% - 12vw);padding:40px clamp(24px,4vw,55px);border-radius:8px;background:#122844}
+.luxeCta .luxeKicker{color:#e2cfac;font-size:11px}.luxeCta h2{font-size:clamp(27px,3.1vw,42px);letter-spacing:-.045em;line-height:1.12}.luxeCta p{margin:10px 0 0;color:#d0dbe9;font-size:15px}.luxeCta .btn{gap:16px;white-space:nowrap;border-radius:6px;background:#e8d9bd;color:#14243c}
+#services,#apropos,#zones,#avis,#soumission{scroll-margin-top:88px}
+.luxeService a:focus-visible,.luxeCityList button:focus-visible,.luxeMapPin:focus-visible,.header a:focus-visible{outline:2px solid #bca16d;outline-offset:4px}
+footer{background:#0b1c35}.footerBrand img{border-radius:8px}
+@media(max-width:1100px){.header .headerPhone{display:none}}
+@media(max-width:900px){.header{height:72px}.header .headerCall{display:none}#accueil.hero{margin-top:-72px;padding-top:134px;min-height:740px}.luxeSection,.luxeAbout,.luxeProcess,.luxeZones{padding:70px 5vw}.luxeSectionHead{grid-template-columns:1fr;gap:15px;margin-bottom:30px}.luxeSectionHead p{justify-self:start}.luxeAboutGrid,.luxeZonesGrid{grid-template-columns:1fr;gap:35px}.luxeAboutPhoto,.luxeAboutPhoto img{min-height:340px}.luxeGrid .luxeService{grid-column:span 3}.luxeGrid .luxeService:last-child{grid-column:span 6}.luxeService img,.luxeService:nth-child(-n+2) img{height:220px}.luxeSteps>div{padding:20px 14px}.luxeSteps>div:nth-child(2){border-right:0}.luxeSteps>div:nth-child(3){padding-left:0}.luxeStrip{padding:0 12px}.luxeStrip>div{padding:19px 10px 19px 45px}.luxeStrip>div svg{left:10px;top:21px;width:23px}.luxeCta{width:90%}}
+@media(max-width:600px){.header{height:68px}#accueil.hero{margin-top:-68px;padding:clamp(250px,65vw,310px) 20px 76px;min-height:0}#accueil h1{font-size:clamp(37px,10vw,54px)}#accueil .cinemaShade{background:linear-gradient(180deg,#071a3422 0%,#071a3430 13%,#071a34ed 39%,#071a34 58%)}.luxeSection,.luxeAbout,.luxeProcess,.luxeZones{padding:58px 20px}.luxeGrid{grid-template-columns:1fr;gap:14px}.luxeGrid .luxeService,.luxeGrid .luxeService:nth-child(-n+2),.luxeGrid .luxeService:last-child{grid-column:1}.luxeService img,.luxeService:nth-child(-n+2) img{height:200px}.luxeServiceBody{padding:20px}.luxeAboutPhoto,.luxeAboutPhoto img{min-height:280px}.luxeSteps{grid-template-columns:1fr 1fr}.luxeSteps>div{border-bottom:1px solid #ffffff26;padding:18px 10px 18px 14px}.luxeSteps>div:nth-child(3),.luxeSteps>div:nth-child(4){border-bottom:0}.luxeSteps b{font-size:29px}.luxeSteps h3{font-size:16px}.luxeSteps p{font-size:12px}.luxeMap{min-height:250px;aspect-ratio:1.35}.luxeMapPin{font-size:9px;padding:4px}.luxeMapPin span{display:none}.luxeCta{width:calc(100% - 40px);margin:36px auto 50px;gap:18px}.luxeCta .btn{white-space:normal;width:100%}.luxeStrip strong{font-size:13px}.luxeStrip span{font-size:11px}.luxeStrip>div{padding-left:39px}.luxeStrip>div svg{left:8px;width:20px}}
+@media(prefers-reduced-motion:reduce){.header,.luxeService,.luxeService img{transition:none!important;transform:none!important}}
+</style>
 </head>
 <body>
 <header class="header">
   <a href="#accueil" class="brand"><img src="logo.jpeg" alt="Moventra Transport"><div><strong>MOVENTRA</strong><span>TRANSPORT</span></div></a>
   <nav class="desktopNav"><a href="#services">Services</a><a href="#apropos">À propos</a><a href="#zones">Zones</a><a href="#avis">Avis</a><a href="#soumission">Soumission</a></nav>
-  <a class="headerCall" href="tel:4382299722">438-229-9722</a>
+  <a class="headerPhone" href="tel:4382299722">438-229-9722</a><a class="headerCall" href="#soumission">Soumission gratuite <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
   <button class="hamburger" id="openMenu" aria-label="Ouvrir le menu">☰</button>
 </header>
 <nav class="drawer" id="drawer"><button class="close" id="closeMenu">×</button><a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#apropos">À propos</a><a href="#zones">Zones desservies</a><a href="#avis">Avis clients</a><a href="#soumission">Soumission</a><a href="tel:4382299722">Appeler</a></nav>
@@ -170,31 +251,19 @@
   </script>
 </section>
 
-<section class="quickStrip"><div><strong>Résidentiel</strong><span>Maison, condo, appartement</span></div><div><strong>Commercial</strong><span>Bureaux et commerces</span></div><div><strong>Transport</strong><span>Local et longue distance</span></div><div><strong>Livraison</strong><span>Rapide et sécuritaire</span></div></section>
+<section class="quickStrip luxeStrip" aria-label="Nos spécialités"><div><svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3 10 12 3l9 7v10H3zM9 20v-6h6v6'/></svg><strong>Résidentiel</strong><span>Maison, condo, appartement</span></div><div><svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='5' y='3' width='14' height='18' rx='1'/><path d='M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1M10 21v-3h4v3'/></svg><strong>Commercial</strong><span>Bureaux et commerces</span></div><div><svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3 5h11v13H3zM14 9h4l3 4v5h-7'/><circle cx='7' cy='19' r='2'/><circle cx='18' cy='19' r='2'/></svg><strong>Transport</strong><span>Local et longue distance</span></div><div><svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-width="1.45" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10'/></svg><strong>Livraison</strong><span>Rapide et sécuritaire</span></div></section>
 
-<section id="services" class="section servicesSection">
-  <div class="sectionHead"><span>Nos services</span><h2>Une solution complète pour chaque déplacement</h2><p>Du petit transport au déménagement complet, Moventra s’occupe de tout avec soin.</p></div>
-  <div class="serviceGrid">
-    <article class="serviceCard"><div class="serviceIcon">⌂</div><h3>Déménagement résidentiel</h3><p>Maisons, appartements, condos et résidences. Protection du mobilier et manutention soignée.</p><a href="#soumission">Demander un prix →</a></article>
-    <article class="serviceCard"><div class="serviceIcon">▦</div><h3>Déménagement commercial</h3><p>Relocalisation de bureaux, commerces et équipements avec une organisation efficace.</p><a href="#soumission">Planifier le projet →</a></article>
-    <article class="serviceCard"><div class="serviceIcon">🛠</div><h3>Montage et démontage</h3><p>Démontage et remontage de meubles pour faciliter le transport et éviter les dommages.</p><a href="#soumission">Obtenir une soumission →</a></article>
-    <article class="serviceCard"><div class="serviceIcon">🚚</div><h3>Transport</h3><p>Transport de meubles, électroménagers, marchandises et objets volumineux.</p><a href="#soumission">Réserver un transport →</a></article>
-    <article class="serviceCard"><div class="serviceIcon">▣</div><h3>Livraison</h3><p>Livraison ponctuelle et sécuritaire pour particuliers, commerces et entreprises.</p><a href="#soumission">Demander une livraison →</a></article>
-  </div>
-</section>
+<section id="services" class="section servicesSection luxeSection"><div class="luxeWrap"><div class="luxeSectionHead"><div><span class="luxeKicker">01 / Notre savoir-faire</span><h2>Chaque déplacement.<br><em>Une attention particulière.</em></h2></div><p>Du premier carton au dernier meuble, découvrez un accompagnement adapté à vos besoins.</p></div><div class="serviceGrid luxeGrid"><article class="serviceCard luxeService"><img loading="lazy" decoding="async" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JXjhO9Fg1XZE0j4PFAAo7kkRMk/d2e8d548-05d5-43bb-bdf4-ad542e4959e1.jpg" alt="Déménageurs transportant des cartons" width="800" height="450"><div class="luxeServiceBody"><span class="luxeIndex">01 / SERVICES</span><h3>Déménagement résidentiel</h3><p>Maisons, condos et appartements. Un soin particulier apporté à votre mobilier.</p><a href="#soumission">Demander une soumission <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></article><article class="serviceCard luxeService"><img loading="lazy" decoding="async" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JXjhO9Fg1XZE0j4PFAAo7kkRMk/7c8e5ca9-7378-4418-8379-92a6a0d0e5ff.jpg" alt="Équipe préparant des cartons" width="800" height="450"><div class="luxeServiceBody"><span class="luxeIndex">02 / SERVICES</span><h3>Déménagement commercial</h3><p>Bureaux, commerces et équipements. Une relocalisation organisée et efficace.</p><a href="#soumission">Planifier mon projet <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></article><article class="serviceCard luxeService"><img loading="lazy" decoding="async" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JXjhO9Fg1XZE0j4PFAAo7kkRMk/aacc31f5-9bed-439e-bd32-8beef0bf1dc7.jpg" alt="Manutention de mobilier" width="800" height="450"><div class="luxeServiceBody"><span class="luxeIndex">03 / SERVICES</span><h3>Montage et démontage</h3><p>Démontage et remontage de vos meubles pour faciliter le transport.</p><a href="#soumission">En savoir plus <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></article><article class="serviceCard luxeService"><img loading="lazy" decoding="async" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JXjhO9Fg1XZE0j4PFAAo7kkRMk/53fc157b-ecbb-4ccd-aeae-8ae7f8bd0610.jpg" alt="Véhicule utilitaire de déménagement" width="800" height="450"><div class="luxeServiceBody"><span class="luxeIndex">04 / SERVICES</span><h3>Transport</h3><p>Meubles, électroménagers et objets volumineux, localement ou sur longue distance.</p><a href="#soumission">Réserver un transport <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></article><article class="serviceCard luxeService"><img loading="lazy" decoding="async" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JXjhO9Fg1XZE0j4PFAAo7kkRMk/8c21ac9c-13d6-4f28-bb1e-4bb7dd10d72e.jpg" alt="Chargement de marchandises" width="800" height="450"><div class="luxeServiceBody"><span class="luxeIndex">05 / SERVICES</span><h3>Livraison</h3><p>Livraisons pour particuliers, commerces et entreprises.</p><a href="#soumission">Demander une livraison <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></article></div><p class="luxePhotoNote">Visuels d’illustration des services.</p></div></section>
 
-<section id="apropos" class="aboutSection">
-  <div class="aboutVisual"><img src="carte-moventra.jpeg" alt="Services Moventra Transport"></div>
-  <div class="aboutText"><span class="eyebrow dark">Pourquoi Moventra</span><h2>La force d’une équipe qui respecte vos biens et votre temps.</h2><p>Nous combinons organisation, rapidité et attention aux détails pour rendre votre déménagement plus simple, du premier appel jusqu’à la dernière boîte.</p><div class="checkList"><div>✓ Équipe ponctuelle et courtoise</div><div>✓ Camion et équipement adaptés</div><div>✓ Protection des meubles</div><div>✓ Service résidentiel et commercial</div><div>✓ Soumission claire et gratuite</div><div>✓ Disponibilité flexible</div><div>✓ Assurance cargo et responsabilité civile</div></div><a class="btn primary" href="#soumission">Parler de votre projet</a></div>
-</section>
+<section id="apropos" class="aboutSection luxeAbout"><div class="luxeWrap luxeAboutGrid"><div class="luxeAboutPhoto"><img loading="lazy" decoding="async" src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JXjhO9Fg1XZE0j4PFAAo7kkRMk/d2e8d548-05d5-43bb-bdf4-ad542e4959e1.jpg" alt="Illustration de déménageurs préparant un chargement" width="800" height="450"><div class="luxePhotoCaption"><span>LE SOIN DU DÉTAIL</span><strong>Vos biens, notre priorité.</strong></div></div><div class="aboutText"><span class="luxeKicker">02 / L’esprit Moventra</span><h2>La confiance se construit.<br><em>Carton après carton.</em></h2><p>Nous combinons organisation, rapidité et attention aux détails pour rendre votre déménagement plus simple, du premier appel jusqu’à la dernière boîte.</p><div class="checkList luxeChecks"><div><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Équipe ponctuelle et courtoise</div><div><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Camion et équipement adaptés</div><div><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Protection des meubles</div><div><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Service résidentiel et commercial</div><div><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Soumission claire et gratuite</div><div><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Disponibilité flexible</div><div><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Assurance cargo et responsabilité civile</div></div><a class="btn luxeDarkBtn" href="#soumission">Parler de votre projet <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></div></section>
 
-<section class="processSection"><div class="sectionHead light"><span>Comment ça fonctionne</span><h2>Simple, rapide et sans stress</h2></div><div class="steps"><div><b>1</b><h3>Demande</h3><p>Remplissez le formulaire ou appelez-nous.</p></div><div><b>2</b><h3>Estimation</h3><p>Nous évaluons le volume, les accès et vos besoins.</p></div><div><b>3</b><h3>Planification</h3><p>Nous confirmons la date et l’équipe nécessaire.</p></div><div><b>4</b><h3>Déménagement</h3><p>Nous transportons vos biens avec soin.</p></div></div></section>
+<section class="processSection luxeProcess"><div class="luxeWrap"><div class="luxeSectionHead"><div><span class="luxeKicker">03 / Notre méthode</span><h2>Un nouveau départ.<br><em>En toute sérénité.</em></h2></div><p>Un parcours clair, de votre première demande à votre nouvelle adresse.</p></div><div class="steps luxeSteps"><div><b>01</b><h3>Demande</h3><p>Remplissez le formulaire ou appelez-nous.</p></div><div><b>02</b><h3>Estimation</h3><p>Nous évaluons le volume, les accès et vos besoins.</p></div><div><b>03</b><h3>Planification</h3><p>Nous confirmons la date et l’équipe nécessaire.</p></div><div><b>04</b><h3>Déménagement</h3><p>Nous transportons vos biens avec soin.</p></div></div></div></section>
 
-<section id="zones" class="zonesSection"><div><span class="eyebrow dark">Zones desservies</span><h2>Nous nous déplaçons partout dans le Grand Montréal.</h2><p>Montréal, Laval, Rive-Sud, Rive-Nord et secteurs environnants. Contactez-nous aussi pour un transport plus longue distance.</p></div><div class="zonePills"><span>Montréal</span><span>Laval</span><span>Longueuil</span><span>Brossard</span><span>Terrebonne</span><span>Repentigny</span><span>Rive-Sud</span><span>Rive-Nord</span></div></section>
+<section id="zones" class="zonesSection luxeZones"><div class="luxeWrap luxeZonesGrid"><div><span class="luxeKicker">04 / Notre territoire</span><h2>Tout près de vous.<br><em>Partout dans le Grand Montréal.</em></h2><p>Montréal, Laval, Rive-Sud, Rive-Nord et secteurs environnants. Contactez-nous aussi pour un transport plus longue distance.</p><div class="zonePills luxeCityList"><button type="button" data-city="Montréal" aria-pressed="true">Montréal</button><button type="button" data-city="Laval" aria-pressed="false">Laval</button><button type="button" data-city="Longueuil" aria-pressed="false">Longueuil</button><button type="button" data-city="Brossard" aria-pressed="false">Brossard</button><button type="button" data-city="Terrebonne" aria-pressed="false">Terrebonne</button><button type="button" data-city="Repentigny" aria-pressed="false">Repentigny</button><button type="button" data-city="Rive-Sud" aria-pressed="false">Rive-Sud</button><button type="button" data-city="Rive-Nord" aria-pressed="false">Rive-Nord</button></div><p class="luxeMapStatus" aria-live="polite">Secteur sélectionné : <strong id="luxeCityName">Montréal</strong> · <a id="luxeCityLink" href="https://www.google.com/maps/search/?api=1&query=Montr%C3%A9al%2C%20Qu%C3%A9bec" target="_blank" rel="noopener">Voir sur la carte ↗</a></p></div><div class="luxeMap" role="group" aria-label="Carte schématique des secteurs desservis"><svg viewBox="0 0 600 340" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="mapGrid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#426080" stroke-opacity=".18"/></pattern></defs><rect width="600" height="340" fill="url(#mapGrid)"/><path d="M-30 242C115 187 198 205 266 145S420 77 630 55" fill="none" stroke="#244c75" stroke-width="42" opacity=".75"/><path d="M-30 242C115 187 198 205 266 145S420 77 630 55" fill="none" stroke="#426c96" stroke-width="1.5"/><path d="M-30 301C120 255 221 253 306 212S475 144 630 112" fill="none" stroke="#244c75" stroke-width="30" opacity=".75"/><path d="M70 340 240 105 480 0M0 118 600 259M0 42 600 322M100 0 360 340M600 0 280 340" fill="none" stroke="#5a6d83" stroke-width="1" opacity=".45"/><circle cx="294" cy="177" r="76" stroke="#d0bc93" stroke-width="1" fill="none" stroke-dasharray="4 8" opacity=".65"/></svg><button class="luxeMapPin" type="button" style="left:49%;top:52%" data-city="Montréal" aria-label="Afficher Montréal" aria-pressed="true"><span></span>Montréal</button><button class="luxeMapPin" type="button" style="left:40%;top:30%" data-city="Laval" aria-label="Afficher Laval" aria-pressed="false"><span></span>Laval</button><button class="luxeMapPin" type="button" style="left:65%;top:61%" data-city="Longueuil" aria-label="Afficher Longueuil" aria-pressed="false"><span></span>Longueuil</button><button class="luxeMapPin" type="button" style="left:58%;top:79%" data-city="Brossard" aria-label="Afficher Brossard" aria-pressed="false"><span></span>Brossard</button><button class="luxeMapPin" type="button" style="left:67%;top:18%" data-city="Terrebonne" aria-label="Afficher Terrebonne" aria-pressed="false"><span></span>Terrebonne</button><button class="luxeMapPin" type="button" style="left:85%;top:26%" data-city="Repentigny" aria-label="Afficher Repentigny" aria-pressed="false"><span></span>Repentigny</button><button class="luxeMapPin" type="button" style="left:77%;top:80%" data-city="Rive-Sud" aria-label="Afficher Rive-Sud" aria-pressed="false"><span></span>Rive-Sud</button><button class="luxeMapPin" type="button" style="left:24%;top:20%" data-city="Rive-Nord" aria-label="Afficher Rive-Nord" aria-pressed="false"><span></span>Rive-Nord</button><div class="luxeMapLegend">Carte schématique · Grand Montréal</div></div></div></section>
 
 <moventra-reviews id="avis"></moventra-reviews>
 
-<section class="ctaBand"><div><span>Un déménagement à venir?</span><h2>Recevez rapidement votre estimation gratuite.</h2></div><a class="btn white" href="#soumission">Commencer ma demande</a></section>
+<section class="ctaBand luxeCta"><div><span class="luxeKicker">Votre prochain chapitre</span><h2>Prêt à prendre un nouveau départ ?</h2><p>Parlons de votre projet et préparons votre estimation gratuite.</p></div><a class="btn white" href="#soumission">Obtenir ma soumission <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></section>
 
 <section id="soumission" class="quoteSection">
   <div class="quoteIntro"><span class="eyebrow dark">Soumission gratuite</span><h2>Parlez-nous de votre déménagement</h2><p>Votre demande sera enregistrée dans le système d’administration et le responsable pourra recevoir une notification sur son téléphone.</p><div class="contactCards"><a href="tel:4382299722"><b>📞 Téléphone</b><span>438-229-9722</span></a><a href="mailto:info@moventratransport.ca"><b>✉ Email</b><span>info@moventratransport.ca</span></a></div></div>
@@ -271,4 +340,19 @@
 <script type="module" src="app.js?v=email-complet-20260720-1"></script><script src="pwa.js?v=moventra-design-restore-1"></script>
 <script>const drawer=document.getElementById('drawer');document.getElementById('openMenu').onclick=()=>drawer.classList.add('open');document.getElementById('closeMenu').onclick=()=>drawer.classList.remove('open');drawer.querySelectorAll('a').forEach(a=>a.onclick=()=>drawer.classList.remove('open'));</script>
 <script defer src="moventra-avis.js?v=20261202-3"></script>
+<script id="moventra-luxe-interactions">
+(function(){
+ const header=document.querySelector('.header');
+ const sync=()=>header.classList.toggle('luxeScrolled',window.scrollY>25);
+ sync();window.addEventListener('scroll',sync,{passive:true});
+ const zones=document.querySelector('.luxeZones');
+ zones.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-city]');if(!b)return;
+  const city=b.dataset.city;
+  zones.querySelectorAll('button[data-city]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.city===city)));
+  document.getElementById('luxeCityName').textContent=city;
+  document.getElementById('luxeCityLink').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(city+', Québec, Canada');
+ });
+})();
+</script>
 </body></html>
