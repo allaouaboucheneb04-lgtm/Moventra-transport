@@ -261,6 +261,46 @@ footer{background:#0b1c35}.footerBrand img{border-radius:8px}
 @media(max-width:600px){.mvFooter{padding:0 20px}.mvFooterTop{grid-template-columns:1fr;gap:22px;padding:36px 0 30px}.mvFooterTop h2{font-size:36px}.mvFooterTop p{font-size:13px}.mvFooterActions{width:100%;gap:8px}.mvFooterCta,.mvFooterCall{white-space:normal;min-height:48px}.mvFooterGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 18px;padding:30px 0}.mvFooterIdentity,.mvFooterContact{grid-column:1/-1}.mvFooterLogo img{width:60px;height:60px}.mvFooterColumn h3{font-size:11px}.mvFooterColumn a{font-size:12px}.mvFooterContact a{font-size:13px;min-height:30px}.mvFooterBottom{flex-direction:column;align-items:flex-start;gap:6px;padding:18px 0 34px}.mvFooterBack{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.mvFooter a{transition:none}}
 </style>
+<style id="moventra-layout-audit">
+/* Responsive layout fixes: no field, validation or quote submission changes. */
+#services .luxeGrid,#apropos .luxeAboutGrid,#zones .luxeZonesGrid{min-width:0}
+#zones .luxeZonesGrid{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+#zones .luxeZonesGrid>*{min-width:0}
+#zones .luxeMap{width:100%;min-width:0;max-width:100%;min-height:0;aspect-ratio:600/340}
+#soumission.quoteSection{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+#soumission.quoteSection>*{min-width:0}
+#soumission .quoteForm{grid-template-columns:repeat(2,minmax(0,1fr))}
+#soumission .quoteForm>*{min-width:0}
+#soumission .inventoryGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#soumission .inventoryGroup{min-width:0}
+#soumission .counterRow>span{min-width:0;overflow-wrap:anywhere}
+#soumission .counterRow>div{flex:none}
+#soumission .inventoryHeader>*{min-width:0}
+#soumission .contactCards a{overflow-wrap:anywhere}
+#soumission input,#soumission select,#soumission textarea{min-width:0;max-width:100%}
+.luxeCta{margin-top:22px;margin-bottom:38px}
+@media(max-width:900px){#zones .luxeZonesGrid,#soumission.quoteSection{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){#soumission .inventoryGrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+#accueil.hero{padding-top:clamp(165px,44vw,225px);padding-bottom:66px}
+#accueil .heroButtons .btn{min-height:48px;padding:11px 12px}
+#services.luxeSection,#apropos.luxeAbout,.luxeProcess,#zones.luxeZones{padding-top:44px;padding-bottom:44px}
+#services .luxeServiceBody{padding:17px}
+#services .luxeService p{margin-bottom:15px}
+#zones .luxeMap{aspect-ratio:1.35}
+#soumission .quoteForm{grid-template-columns:minmax(0,1fr);padding:clamp(12px,4vw,24px)}
+#soumission .inventorySection{padding:clamp(10px,3vw,18px)}
+#soumission .inventoryGroup{padding:10px}
+#soumission .counterRow{gap:5px}
+#soumission .counterRow>div{gap:4px}
+#soumission .counterRow button{width:30px;height:32px}
+.header.mvHeader:not(.luxeScrolled) .headerCall,.header.mvHeader .headerCall{font-size:11px;padding:0 9px;min-height:42px}
+#accueil .heroButtons .btn svg{flex:none}
+.luxeCta{margin:18px auto 30px}
+.mvFooterTop{padding:30px 0 26px}
+.mvFooterGrid{gap:22px 16px;padding:26px 0}
+}
+</style>
 </head>
 <body>
 <header class="header mvHeader">
