@@ -227,6 +227,40 @@ footer{background:#0b1c35}.footerBrand img{border-radius:8px}
 @media(max-width:350px){.mvHeader .brand img{width:40px;height:40px}.mvHeader .brand strong{font-size:16px}.mvHeader .brand span{font-size:6px}.mvHeaderMain{padding:0 9px;gap:5px}.header.mvHeader .headerCall{padding:0 7px}.mvHeaderActions{gap:4px}}
 @media(prefers-reduced-motion:reduce){.mvHeader,.mvHeader .desktopNav a:after,.drawer.mvDrawer{transition:none!important}}
 </style>
+<style id="moventra-footer-premium">
+.mvFooter{background:#0b1c35;color:#e8edf5;padding:0 6vw;border-top:1px solid #243951}
+.mvFooterWrap{max-width:1240px;margin:0 auto}
+.mvFooterTop{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px;padding:55px 0 44px;border-bottom:1px solid #ffffff20}
+.mvFooterKicker{color:#d7c4a0;font-size:10px;font-weight:750;letter-spacing:.2em;display:block;margin-bottom:13px}
+.mvFooterTop h2{font-size:clamp(33px,4vw,54px);line-height:1.04;letter-spacing:-.05em;margin:0;color:#fff;font-weight:750}
+.mvFooterTop h2 em{font-style:normal;color:#e5d2af;font-weight:550}
+.mvFooterTop p{font-size:15px;line-height:1.7;color:#c1cddd;margin:15px 0 0;max-width:520px}
+.mvFooterActions{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.mvFooterCta,.mvFooterCall{display:flex;align-items:center;justify-content:center;gap:14px;min-height:48px;border-radius:7px;padding:12px 18px;font-size:13px;font-weight:750;white-space:nowrap;transition:background .2s}
+.mvFooterCta{background:#eee1c8;color:#132743}.mvFooterCta:hover{background:#fff0d4;color:#132743}
+.mvFooterCall{border:1px solid #ffffff3b;color:white}.mvFooterCall:hover{background:#ffffff12}
+.mvFooterGrid{display:grid;grid-template-columns:1.25fr 1.12fr .75fr 1.12fr;align-items:start;gap:clamp(20px,3vw,42px);padding:42px 0}
+.mvFooterIdentity{min-width:0}
+.mvFooterLogo{display:flex;align-items:center;gap:11px;color:white}
+.mvFooterLogo img{width:68px;height:68px;flex:none;border-radius:50%;object-fit:contain;background:white}
+.mvFooterLogo strong{display:block;font-size:23px;font-weight:850;font-style:italic;letter-spacing:-.045em;line-height:1}
+.mvFooterLogo span{display:block;font-size:8px;font-weight:750;letter-spacing:.06em;line-height:1.45;color:#d7c4a0;margin-top:7px}
+.mvFooterIdentity p{font-size:13px;line-height:1.8;color:#b9c8db;margin:20px 0 17px}
+.mvFooterTrust{display:flex;align-items:flex-start;gap:9px;color:#d7c4a0;font-size:11px;line-height:1.55}.mvFooterTrust svg{flex:none}
+.mvFooterColumn{display:flex;flex-direction:column;min-width:0;gap:10px}
+.mvFooterColumn h3{font-size:12px;color:#fff;font-weight:750;letter-spacing:.1em;text-transform:uppercase;margin:7px 0 9px}
+.mvFooterColumn a{color:#c2cfdf;font-size:13px;line-height:1.5;overflow-wrap:anywhere;transition:color .2s}
+.mvFooterColumn a:hover{color:#f4dfbc;text-decoration:underline;text-underline-offset:4px}
+.mvFooterContact a{display:flex;align-items:flex-start;gap:9px}.mvFooterContact svg{flex:none;color:#d7c4a0;margin-top:2px}
+.mvFooterContact span{min-width:0}
+.mvFooterBottom{border-top:1px solid #ffffff20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0 26px;font-size:11px;color:#b5c3d6}
+.mvFooterBack{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#e8d8b9;font-weight:650;white-space:nowrap}
+.mvFooter a:focus-visible{outline:2px solid #e8d8b9;outline-offset:4px}
+#services [id^="service-"]{scroll-margin-top:calc(var(--mv-header-height,88px) + 20px)}
+@media(max-width:1050px){.mvFooterGrid{grid-template-columns:1fr 1fr;gap:30px 40px}.mvFooterTop{gap:25px}}
+@media(max-width:600px){.mvFooter{padding:0 20px}.mvFooterTop{grid-template-columns:1fr;gap:22px;padding:36px 0 30px}.mvFooterTop h2{font-size:36px}.mvFooterTop p{font-size:13px}.mvFooterActions{width:100%;gap:8px}.mvFooterCta,.mvFooterCall{white-space:normal;min-height:48px}.mvFooterGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 18px;padding:30px 0}.mvFooterIdentity,.mvFooterContact{grid-column:1/-1}.mvFooterLogo img{width:60px;height:60px}.mvFooterColumn h3{font-size:11px}.mvFooterColumn a{font-size:12px}.mvFooterContact a{font-size:13px;min-height:30px}.mvFooterBottom{flex-direction:column;align-items:flex-start;gap:6px;padding:18px 0 34px}.mvFooterBack{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.mvFooter a{transition:none}}
+</style>
 </head>
 <body>
 <header class="header mvHeader">
@@ -401,7 +435,25 @@ footer{background:#0b1c35}.footerBrand img{border-radius:8px}
 
 <a class="whatsappFloat" href="https://wa.me/14382299722?text=Bonjour%20Moventra%20Transport,%20je%20voudrais%20une%20soumission." target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 <div class="bottomBar"><a href="tel:4382299722">📞 Appeler</a><a href="#soumission">🧾 Soumission</a></div>
-<footer><div class="footerMain"><div class="footerBrand"><img src="logo.jpeg?v=20261202" alt="Moventra"><div><h3>Moventra Transport</h3><p>Déménagement résidentiel et commercial, montage, transport et livraison.</p></div></div><div><b>Contact</b><a href="tel:4382299722">438-229-9722</a><a href="mailto:info@moventratransport.ca">info@moventratransport.ca</a></div><div><b>Secteurs</b><span>Montréal</span><span>Rive-Sud</span><span>Rive-Nord</span></div></div><div class="footerBottom">© 2026 Moventra Transport — Service rapide, fiable et professionnel.</div></footer>
+<footer class="mvFooter" aria-label="Pied de page Moventra">
+  <div class="mvFooterWrap">
+    <div class="mvFooterTop">
+      <div><span class="mvFooterKicker">VOTRE PROCHAIN CHAPITRE</span><h2>Un nouveau départ.<br><em>Parlons-en.</em></h2><p>Préparons ensemble votre déménagement, du premier carton à votre nouvelle adresse.</p></div>
+      <div class="mvFooterActions"><a class="mvFooterCta" href="#soumission">Obtenir une soumission gratuite <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="mvFooterCall" href="tel:4382299722"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.86 19.86 0 0 1 3 5.18 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.72l.45 3a2 2 0 0 1-.57 1.76l-1.3 1.3a16 16 0 0 0 5.64 5.64l1.3-1.3a2 2 0 0 1 1.76-.57l3 .45A2 2 0 0 1 22 16.92Z"/></svg> 438-229-9722</a></div>
+    </div>
+    <div class="mvFooterGrid">
+      <div class="mvFooterIdentity">
+        <a class="mvFooterLogo" href="#accueil" aria-label="Moventra Transport et Déménagement, accueil"><img src="logo.jpeg?v=20261202" alt="" width="76" height="76" loading="lazy"><div><strong>MOVENTRA</strong><span>TRANSPORT &amp; DÉMÉNAGEMENT</span></div></a>
+        <p>Une équipe professionnelle pour votre déménagement résidentiel et commercial, votre transport et vos besoins spécialisés dans le Grand Montréal.</p>
+        <div class="mvFooterTrust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Assurance cargo et responsabilité civile</span></div>
+      </div>
+      <nav class="mvFooterColumn" aria-label="Services en pied de page"><h3>Nos services</h3><a href="#service-1">Déménagement résidentiel</a><a href="#service-2">Déménagement commercial</a><a href="#service-3">Emballage et déballage</a><a href="#service-4">Pianos et coffres-forts</a><a href="#service-5">Entreposage et stockage</a><a href="#service-6">Montage et démontage</a><a href="#service-7">Transport et livraison</a></nav>
+      <nav class="mvFooterColumn" aria-label="Navigation en pied de page"><h3>Découvrir</h3><a href="#accueil">Accueil</a><a href="#apropos">À propos de Moventra</a><a href="#zones">Zones desservies</a><a href="#avis">Avis clients</a><a href="#soumission">Soumission gratuite</a></nav>
+      <div class="mvFooterColumn mvFooterContact"><h3>Contact</h3><a href="tel:4382299722"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.86 19.86 0 0 1 3 5.18 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.72l.45 3a2 2 0 0 1-.57 1.76l-1.3 1.3a16 16 0 0 0 5.64 5.64l1.3-1.3a2 2 0 0 1 1.76-.57l3 .45A2 2 0 0 1 22 16.92Z"/></svg><span>438-229-9722</span></a><a href="mailto:info@moventratransport.ca"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>info@moventratransport.ca</span></a><a href="#zones"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Montréal · Laval<br>Rive-Sud · Rive-Nord</span></a><a href="https://wa.me/14382299722?text=Bonjour%20Moventra%20Transport%2C%20je%20voudrais%20une%20soumission." target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.2 7.7L3 21l1.8-5.1a8.5 8.5 0 1 1 15.7-4.4Z"/><path d="M8 10h8m-8 4h5"/></svg><span>Écrivez-nous sur WhatsApp</span></a></div>
+    </div>
+    <div class="mvFooterBottom"><span>© <span id="mvFooterYear">2026</span> Moventra Transport &amp; Déménagement. Tous droits réservés.</span><a class="mvFooterBack" href="#accueil">Retour en haut <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a></div>
+  </div>
+</footer>
 <script src="webhook-config.js?v=moventra-design-restore-1"></script>
 <script type="module" src="app.js?v=email-complet-20260720-1"></script><script src="pwa.js?v=moventra-design-restore-1"></script>
 <script id="moventra-header-interactions">
@@ -451,4 +503,5 @@ footer{background:#0b1c35}.footerBrand img{border-radius:8px}
  });
 })();
 </script>
+<script id="moventra-footer-year">(function(){document.getElementById('mvFooterYear').textContent=String(new Date().getFullYear());})();</script>
 </body></html>
