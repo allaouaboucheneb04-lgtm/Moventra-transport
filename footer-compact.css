@@ -48,3 +48,7 @@
 .mvFooterBack{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){.mvFooterFold summary svg{transition:none}}
+
+/* Same footer on every public Moventra page; no repeated promotional band. */
+.mvFooter .mvFooterGrid{padding-top:24px;padding-bottom:24px}
+@media(max-width:600px){.mvFooter .mvFooterGrid{padding:18px 0}.mvFooter .mvFooterBack{min-height:40px}}
