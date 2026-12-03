@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soumission gratuite | Moventra Transport &amp; Déménagement</title>
+  <meta name="description" content="Demandez votre soumission gratuite à Moventra : coordonnées, adresses, inventaire et détails de votre déménagement.">
+  <meta name="theme-color" content="#0a43a8">
+  <link rel="icon" href="logo.jpeg?v=20261202">
+  <link rel="apple-touch-icon" href="logo.jpeg?v=20261202">
+  <link rel="manifest" href="./manifest.json?v=logo-20261202">
+  <link rel="apple-touch-icon" href="logo.jpeg?v=20261202">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Moventra">
+  <link rel="stylesheet" href="style.css?v=moventra1">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <style id="moventra-cinema-design">
+    /* Cinematic homepage — no changes to the quote form or its integration. */
+    :root{--blue:#1149b6;--blue2:#2568e7;--navy:#071a34;--ink:#14233a}
+    body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .header{height:80px;padding:0 clamp(20px,5vw,88px);gap:30px}
+    .brand strong{font-size:21px;letter-spacing:-.8px}
+    .brand span{font-size:10px;letter-spacing:.29em;font-weight:700;margin-top:5px}
+    .brand img{width:52px;height:52px;border-radius:10px}
+    .headerCall{border-radius:9px;padding:12px 19px}
+    .desktopNav{gap:clamp(16px,2vw,30px)}
+    #accueil.hero{isolation:isolate;display:flex;align-items:center;min-height:clamp(640px,78vh,860px);padding:88px clamp(24px,7vw,120px) 112px;overflow:hidden;background:#071a34;position:relative}
+    #accueil.hero:before{display:none}
+    #accueil .cinemaBackground,#accueil .cinemaBackground video,#accueil .cinemaShade{position:absolute;inset:0;width:100%;height:100%}
+    #accueil .cinemaBackground{z-index:-2;pointer-events:none;overflow:hidden;background:#071a34 url('https://d2ol7oe51mr4n9.cloudfront.net/user_3JXjhO9Fg1XZE0j4PFAAo7kkRMk/9d4d034f-aaea-4e13-a18e-b6149b795615.jpg') center center/cover no-repeat}
+    #accueil .cinemaBackground video{object-fit:cover;object-position:center;display:block}
+    #accueil .cinemaShade{z-index:-1;background:linear-gradient(90deg,rgba(3,14,32,.96) 0%,rgba(4,18,39,.88) 31%,rgba(4,18,39,.49) 64%,rgba(4,18,39,.12) 100%),linear-gradient(0deg,rgba(3,14,32,.52),transparent 44%)}
+    #accueil .heroContent{width:100%;max-width:690px;z-index:1}
+    #accueil .eyebrow{display:inline-flex;align-items:center;gap:10px;color:#d1e5ff;font-size:12px;letter-spacing:.13em;font-weight:750;margin-bottom:22px}
+    #accueil .eyebrow:before{content:"";width:28px;height:2px;background:#6ca9ff}
+    #accueil h1{font-size:clamp(44px,5.7vw,82px);line-height:1.01;letter-spacing:-.058em;font-weight:800;margin:0 0 24px;max-width:680px}
+    #accueil h1 em{display:block;color:#bcd8ff;font-style:normal}
+    #accueil p{font-size:clamp(17px,1.45vw,21px);font-weight:400;line-height:1.65;color:#e4edf9;max-width:520px;margin:0}
+    #accueil .heroButtons{display:flex;gap:12px;margin:30px 0 30px}
+    #accueil .heroButtons .btn{min-height:54px;padding:13px 22px;border-radius:9px;font-weight:750;gap:12px}
+    #accueil .heroButtons .primary{background:#f7faff;color:#0c3f9d;box-shadow:0 10px 30px #0003}
+    #accueil .heroButtons .primary:hover{background:#dceaff}
+    #accueil .heroButtons .ghost{background:#0a1d3566;border-color:#b9d0f288}
+    #accueil .heroButtons .ghost:hover{background:#142b4b}
+    #accueil .heroBadges{display:flex;gap:14px 20px;font-size:13px;font-weight:650;color:#e4efff}
+    #accueil .heroBadges span{display:inline-flex;align-items:center;gap:7px}
+    #accueil .heroBadges span:before{content:"";width:6px;height:6px;border-radius:50%;background:#8fbcff;flex:none}
+    .cinemaControl{position:absolute;z-index:3;bottom:28px;right:clamp(24px,5vw,88px);display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:10px 15px;border:1px solid #fff7;border-radius:99px;background:#071a34b8;color:#fff;font:600 12px/1.2 system-ui,sans-serif;cursor:pointer}
+    .cinemaControl[hidden]{display:none}
+    .cinemaControl:focus-visible,#accueil a:focus-visible{outline:3px solid #b9d8ff;outline-offset:4px}
+    .cinemaControl svg{width:15px;height:15px;flex:none}
+    .cinemaControl .playIcon{display:none}
+    .cinemaControl[data-paused="true"] .playIcon{display:block}
+    .cinemaControl[data-paused="true"] .pauseIcon{display:none}
+    .quickStrip{max-width:1240px;margin:0 auto;background:#fff;box-shadow:none;border-radius:0;border-bottom:1px solid #e1e9f3;padding:14px 0;grid-template-columns:repeat(4,minmax(0,1fr))}
+    .quickStrip div{padding:20px 25px}
+    .quickStrip strong{font-size:16px;letter-spacing:-.025em}
+    .quickStrip span{font-size:13px;line-height:1.5}
+    .sectionHead h2,.aboutText h2,.zonesSection h2,.quoteIntro h2{letter-spacing:-.04em}
+    .serviceCard{border-radius:16px;box-shadow:none}
+    .serviceCard:hover{box-shadow:0 12px 32px #0b2f6614}
+    .sectionHead>span{color:#1149b6;font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:750}
+    .sectionHead.light>span{color:#bcd8ff}
+    @media(max-width:900px){
+      .header{height:72px}.brand img{width:48px;height:48px}
+      #accueil.hero{min-height:670px;padding:80px 28px 100px}
+      #accueil .heroContent{max-width:620px}
+      #accueil .cinemaShade{background:linear-gradient(90deg,rgba(3,14,32,.92),rgba(3,14,32,.64) 60%,rgba(3,14,32,.30)),linear-gradient(0deg,rgba(3,14,32,.55),transparent 45%)}
+      .quickStrip{margin:0;grid-template-columns:1fr 1fr;padding:0 15px}
+      .quickStrip div{padding:19px 15px;border-bottom:1px solid #e1e9f3}.quickStrip div:nth-child(2){border-right:0}.quickStrip div:nth-child(3),.quickStrip div:nth-child(4){border-bottom:0}
+    }
+    @media(max-width:600px){
+      .header{height:68px;padding:0 16px}
+      #accueil.hero{min-height:0;padding:clamp(190px,52vw,270px) 20px 76px;align-items:flex-end}
+      #accueil .cinemaBackground{height:100%}
+      #accueil .cinemaBackground video{height:52%;object-position:center}
+      #accueil .cinemaBackground{background-size:100% auto;background-position:top center;background-repeat:no-repeat}
+      #accueil .cinemaShade{background:linear-gradient(180deg,rgba(7,26,52,.04) 0%,rgba(7,26,52,.18) 14%,rgba(7,26,52,.95) 39%,#071a34 58%)}
+      #accueil .eyebrow{font-size:10px;margin-bottom:13px;letter-spacing:.08em}
+      #accueil h1{font-size:clamp(38px,10vw,53px);letter-spacing:-.055em;margin-bottom:16px}
+      #accueil p{font-size:16px;line-height:1.55}
+      #accueil .heroButtons{margin:22px 0;gap:10px}
+      #accueil .heroButtons .btn{width:100%;min-height:50px}
+      #accueil .heroBadges{display:flex;gap:8px 15px;font-size:11px}
+      .cinemaControl{bottom:17px;right:20px}
+    }
+    @media(prefers-reduced-motion:reduce){#accueil .cinemaBackground video{display:none}.cinemaControl{display:none!important}.serviceCard{transition:none}}
+  </style>
+<style id="moventra-luxe">
+/* Luxe: isolated presentation; quote section and application code untouched. */
+.header{position:sticky;top:0;height:80px;background:rgba(255,255,255,.97);border-bottom:1px solid #e8eaf0;backdrop-filter:blur(18px);transition:background .3s,color .3s;z-index:30;gap:clamp(12px,2vw,30px)}
+.header:not(.luxeScrolled){background:rgba(7,21,43,.64);color:white;border-bottom:1px solid #ffffff24}
+.header:not(.luxeScrolled) .brand span{color:#d0bc93}.header:not(.luxeScrolled) .hamburger{color:white}
+.header .brand img{background:white;border-radius:9px}
+.header .headerCall{display:inline-flex;align-items:center;gap:10px;background:#122e56;color:white;font-size:13px;white-space:nowrap;border-radius:6px;box-shadow:none}
+.header:not(.luxeScrolled) .headerCall{background:#f1e7d3;color:#132743}
+.header .headerPhone{font-size:13px;font-weight:750;white-space:nowrap}
+.header .desktopNav a{font-weight:650;font-size:13px}.header:not(.luxeScrolled) .desktopNav a:hover{color:#e9d7b5}
+#accueil.hero{margin-top:-80px;padding-top:158px;min-height:clamp(720px,88vh,940px)}
+#accueil h1{font-size:clamp(47px,6vw,90px);font-weight:750;letter-spacing:-.063em}
+#accueil h1 em{color:#e8d8b9;font-weight:600}
+#accueil .eyebrow:before{background:#d0bc93}#accueil .eyebrow{color:#ebdfc8}
+#accueil .heroButtons .primary{background:#eee1c8;color:#132743;border-radius:6px}#accueil .heroButtons .primary:hover{background:#fff0d4}
+#accueil .heroButtons .ghost{border-radius:6px}
+#accueil .heroBadges span:before{background:#d0bc93}
+.luxeWrap{max-width:1240px;margin:auto;width:100%}
+.luxeKicker{font-size:11px;font-weight:750;letter-spacing:.19em;text-transform:uppercase;color:#79633e;display:block;margin-bottom:14px}
+.luxeSectionHead{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end;margin-bottom:44px}
+.luxeSectionHead h2,.luxeAbout h2,.luxeZones h2{font-size:clamp(34px,4.25vw,58px);line-height:1.04;letter-spacing:-.05em;margin:0;color:#14243c;font-weight:750}
+.luxeSectionHead h2 em,.luxeAbout h2 em,.luxeZones h2 em{font-style:normal;color:#6f829b;font-weight:550}
+.luxeSectionHead p{max-width:360px;color:#52647a;line-height:1.75;margin:0;justify-self:end;font-size:16px}
+.luxeStrip{max-width:1240px;padding:0;margin:0 auto;border:0;box-shadow:none}
+.luxeStrip>div{position:relative;padding:24px 22px 24px 68px;border-right:1px solid #e5e8ed}
+.luxeStrip>div svg{position:absolute;left:24px;top:29px;color:#78623c}
+.luxeStrip strong{font-size:15px}.luxeStrip span{font-size:12px}
+.luxeSection{background:#f5f4f0;padding:96px 6vw}
+.luxeGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;max-width:none}
+.luxeGrid .luxeService{grid-column:span 2;padding:0;border-radius:8px;overflow:hidden;border:1px solid #e1e2df;background:#fff;box-shadow:none;display:flex;flex-direction:column;min-width:0;transition:transform .25s,box-shadow .25s}
+.luxeGrid .luxeService:nth-child(-n+2){grid-column:span 3}
+.luxeService img{display:block;width:100%;height:clamp(170px,19vw,235px);object-fit:cover;filter:saturate(.78);transition:transform .45s}
+.luxeService:nth-child(-n+2) img{height:clamp(200px,23vw,300px)}
+.luxeGrid .luxeService:hover{transform:translateY(-3px);box-shadow:0 18px 36px #13274316;border-color:#d0bc93}
+.luxeServiceBody{padding:24px;display:flex;flex-direction:column;flex:1}
+.luxeIndex{font-size:10px;letter-spacing:.15em;color:#79633e;font-weight:750}
+.luxeService h3{font-size:clamp(18px,2vw,24px);letter-spacing:-.035em;line-height:1.2;margin:10px 0;color:#14243c}
+.luxeService p{margin:0 0 22px;font-size:14px;line-height:1.65}
+.luxeService a{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #e6e8ed;padding-top:15px;margin-top:auto;color:#15345f;font-size:13px;font-weight:750}
+.luxeService a svg{flex:none;color:#8d7241}
+.luxePhotoNote{font-size:11px;color:#657084;margin:12px 0 0;text-align:right}
+.luxeAbout{background:#fff;display:block;padding:100px 6vw}
+.luxeAboutGrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.luxeAboutPhoto{position:relative;min-height:450px;overflow:hidden;border-radius:8px;background:#0f2039}
+.luxeAboutPhoto img{width:100%;height:100%;min-height:450px;position:absolute;inset:0;object-fit:cover;filter:saturate(.78)}
+.luxeAboutPhoto:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#071a34dd)}
+.luxePhotoCaption{position:absolute;z-index:1;bottom:30px;left:27px;right:20px;color:#fff}
+.luxePhotoCaption span{display:block;font-size:10px;letter-spacing:.2em;color:#e9d7b5;margin-bottom:8px}.luxePhotoCaption strong{font-size:clamp(22px,3vw,34px);line-height:1.1;letter-spacing:-.045em}
+.luxeAbout .aboutText>p{font-size:16px;line-height:1.75;margin:22px 0}
+.luxeChecks{grid-template-columns:1fr;gap:10px;margin:24px 0 30px;font-size:14px;font-weight:600}
+.luxeChecks>div{display:flex;align-items:center;gap:10px}.luxeChecks svg{color:#927645;flex:none}
+.btn.luxeDarkBtn{background:#132b4d;color:white;border-radius:6px;gap:24px}
+.luxeProcess{background:#0b1c35;padding:94px 6vw;color:#fff}
+.luxeProcess .luxeKicker{color:#d6c29e}.luxeProcess h2{color:#fff}.luxeProcess h2 em{color:#d9c9ae}.luxeProcess .luxeSectionHead p{color:#c3cddd}
+.luxeSteps{max-width:none;gap:0;border-top:1px solid #ffffff26}
+.luxeSteps>div{background:none;border:0;border-right:1px solid #ffffff26;border-radius:0;padding:26px 22px 10px}
+.luxeSteps>div:first-child{padding-left:0}.luxeSteps>div:last-child{border:0}
+.luxeSteps b{font-size:36px;display:block;width:auto;height:auto;font-weight:400;letter-spacing:-.07em;background:none;color:#e6d4b4}
+.luxeSteps h3{font-size:19px;margin:12px 0 7px}.luxeSteps p{font-size:14px;line-height:1.65;margin:0;color:#c4d0df}
+.luxeZones{display:block;padding:94px 6vw;background:#f5f4f0}
+.luxeZonesGrid{display:grid;grid-template-columns:.86fr 1.14fr;gap:clamp(30px,5vw,75px);align-items:center}
+.luxeZones p{font-size:16px;line-height:1.75}
+.luxeCityList{gap:8px}.luxeCityList button{font:650 12px/1.4 inherit;font-family:inherit;font-weight:650;font-size:12px;background:white;border:1px solid #d9dfe5;color:#213955;padding:9px 13px;border-radius:4px;cursor:pointer}
+.luxeCityList button[aria-pressed=true]{background:#122b4d;border-color:#122b4d;color:#fff}
+.luxeMapStatus{font-size:12px!important;color:#536478;margin-top:16px}.luxeMapStatus a{color:#1d467e;text-decoration:underline}
+.luxeMap{min-height:340px;aspect-ratio:600/340;position:relative;background:#102440;border-radius:8px;overflow:hidden;border:1px solid #233b59}
+.luxeMap>svg{position:absolute;inset:0;width:100%;height:100%}
+.luxeMapPin{display:flex;align-items:center;gap:4px;position:absolute;transform:translate(-50%,-50%);background:#102440de;border:1px solid #adc1db55;border-radius:4px;padding:5px 7px;white-space:nowrap;color:white;font:600 clamp(9px,1vw,12px)/1.1 system-ui,sans-serif;cursor:pointer}
+.luxeMapPin span{width:6px;height:6px;background:#cdb68e;border-radius:50%}
+.luxeMapPin[aria-pressed=true]{background:#e9d7b5;color:#102440;border-color:#e9d7b5;z-index:2;box-shadow:0 0 0 4px #d0bc9340}.luxeMapPin[aria-pressed=true] span{background:#102440}
+.luxeMapLegend{position:absolute;bottom:12px;left:14px;font-size:10px;color:#c1ccdc}
+.luxeCta{max-width:1240px;margin:55px auto 75px;width:calc(100% - 12vw);padding:40px clamp(24px,4vw,55px);border-radius:8px;background:#122844}
+.luxeCta .luxeKicker{color:#e2cfac;font-size:11px}.luxeCta h2{font-size:clamp(27px,3.1vw,42px);letter-spacing:-.045em;line-height:1.12}.luxeCta p{margin:10px 0 0;color:#d0dbe9;font-size:15px}.luxeCta .btn{gap:16px;white-space:nowrap;border-radius:6px;background:#e8d9bd;color:#14243c}
+#services,#apropos,#zones,#avis,#soumission{scroll-margin-top:88px}
+.luxeService a:focus-visible,.luxeCityList button:focus-visible,.luxeMapPin:focus-visible,.header a:focus-visible{outline:2px solid #bca16d;outline-offset:4px}
+footer{background:#0b1c35}.footerBrand img{border-radius:8px}
+@media(max-width:1100px){.header .headerPhone{display:none}}
+@media(max-width:900px){.header{height:72px}.header .headerCall{display:none}#accueil.hero{margin-top:-72px;padding-top:134px;min-height:740px}.luxeSection,.luxeAbout,.luxeProcess,.luxeZones{padding:70px 5vw}.luxeSectionHead{grid-template-columns:1fr;gap:15px;margin-bottom:30px}.luxeSectionHead p{justify-self:start}.luxeAboutGrid,.luxeZonesGrid{grid-template-columns:1fr;gap:35px}.luxeAboutPhoto,.luxeAboutPhoto img{min-height:340px}.luxeGrid .luxeService{grid-column:span 3}.luxeGrid .luxeService:last-child{grid-column:span 6}.luxeService img,.luxeService:nth-child(-n+2) img{height:220px}.luxeSteps>div{padding:20px 14px}.luxeSteps>div:nth-child(2){border-right:0}.luxeSteps>div:nth-child(3){padding-left:0}.luxeStrip{padding:0 12px}.luxeStrip>div{padding:19px 10px 19px 45px}.luxeStrip>div svg{left:10px;top:21px;width:23px}.luxeCta{width:90%}}
+@media(max-width:600px){.header{height:68px}#accueil.hero{margin-top:-68px;padding:clamp(250px,65vw,310px) 20px 76px;min-height:0}#accueil h1{font-size:clamp(37px,10vw,54px)}#accueil .cinemaShade{background:linear-gradient(180deg,#071a3422 0%,#071a3430 13%,#071a34ed 39%,#071a34 58%)}.luxeSection,.luxeAbout,.luxeProcess,.luxeZones{padding:58px 20px}.luxeGrid{grid-template-columns:1fr;gap:14px}.luxeGrid .luxeService,.luxeGrid .luxeService:nth-child(-n+2),.luxeGrid .luxeService:last-child{grid-column:1}.luxeService img,.luxeService:nth-child(-n+2) img{height:200px}.luxeServiceBody{padding:20px}.luxeAboutPhoto,.luxeAboutPhoto img{min-height:280px}.luxeSteps{grid-template-columns:1fr 1fr}.luxeSteps>div{border-bottom:1px solid #ffffff26;padding:18px 10px 18px 14px}.luxeSteps>div:nth-child(3),.luxeSteps>div:nth-child(4){border-bottom:0}.luxeSteps b{font-size:29px}.luxeSteps h3{font-size:16px}.luxeSteps p{font-size:12px}.luxeMap{min-height:250px;aspect-ratio:1.35}.luxeMapPin{font-size:9px;padding:4px}.luxeMapPin span{display:none}.luxeCta{width:calc(100% - 40px);margin:36px auto 50px;gap:18px}.luxeCta .btn{white-space:normal;width:100%}.luxeStrip strong{font-size:13px}.luxeStrip span{font-size:11px}.luxeStrip>div{padding-left:39px}.luxeStrip>div svg{left:8px;width:20px}}
+@media(prefers-reduced-motion:reduce){.header,.luxeService,.luxeService img{transition:none!important;transform:none!important}}
+</style>
+<style id="moventra-seven-services">
+/* Seven services: balanced rows without changing any quote-form style. */
+@media(min-width:901px){#services .luxeSeven .luxeService:nth-child(n+6){grid-column:span 3}#services .luxeSeven .luxeService:nth-child(n+6) img{height:clamp(200px,23vw,300px)}}
+@media(min-width:601px) and (max-width:900px){#services .luxeSeven .luxeService:last-child{grid-column:span 6}}
+#services .luxeService a{min-height:44px}
+#services .luxeService img{background:#e5e8ec}
+</style>
+<style id="moventra-header-premium">
+/* Header isolated from all form styles. */
+:root{--mv-header-height:108px}
+.header.mvHeader{display:block;height:var(--mv-header-height);padding:0;gap:0;background:#fff;color:#14243c;border:0;box-shadow:0 1px 0 #e5e8ee;backdrop-filter:none;transition:box-shadow .2s;z-index:40}
+.header.mvHeader:not(.luxeScrolled){background:#fff;color:#14243c;border:0}
+.header.mvHeader.luxeScrolled{box-shadow:0 8px 28px #071a3414}
+.mvTopbar{height:30px;background:#0b1c35;color:#e4eaf4;font-size:11px;letter-spacing:.025em}
+.mvTopbarInner{height:100%;max-width:1510px;margin:auto;padding:0 clamp(22px,4vw,64px);display:flex;align-items:center;justify-content:space-between;gap:20px}
+.mvTopbarInner>span,.mvTopbarInner>div,.mvTopbarInner a{display:flex;align-items:center;gap:8px}
+.mvTopbarInner>div{gap:24px}.mvTopbarInner svg{color:#d7c4a0;flex:none}
+.mvTopbarInner a:hover{color:#fff;text-decoration:underline}
+.mvHeaderMain{height:78px;max-width:1510px;margin:auto;padding:0 clamp(22px,4vw,64px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(18px,2.8vw,44px)}
+.mvHeader .brand,.mvDrawer .brand{margin:0;display:flex;align-items:center;gap:11px;white-space:nowrap;flex:none;min-width:0;color:#14243c}
+.mvHeader .brand img,.mvDrawer .brand img{width:60px;height:60px;flex:none;border-radius:50%;object-fit:contain;background:white}
+.mvHeader .brand strong,.mvDrawer .brand strong{font-size:23px;font-style:italic;line-height:1;letter-spacing:-1.15px;font-weight:850}
+.mvHeader .brand span,.mvDrawer .brand span,.header.mvHeader:not(.luxeScrolled) .brand span{font-size:8px;line-height:1.2;letter-spacing:.105em;font-weight:750;color:#47617e;margin-top:5px}
+.mvHeader .desktopNav{display:flex;align-items:center;justify-content:center;gap:clamp(15px,2.2vw,32px);min-width:0;height:100%}
+.mvHeader .desktopNav a{position:relative;display:flex;align-items:center;height:100%;white-space:nowrap;font-size:13px;font-weight:650;color:#34465c}
+.mvHeader .desktopNav a:after{content:"";position:absolute;bottom:17px;left:0;right:0;height:2px;transform:scaleX(0);background:#b49a68;transition:transform .2s}
+.mvHeader .desktopNav a:hover,.mvHeader .desktopNav a[aria-current]{color:#1149b6}
+.mvHeader .desktopNav a:hover:after,.mvHeader .desktopNav a[aria-current]:after{transform:scaleX(1)}
+.mvHeaderActions{display:flex;align-items:center;gap:10px}
+.header.mvHeader .headerCall,.header.mvHeader:not(.luxeScrolled) .headerCall{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:45px;padding:0 16px;border:1px solid #122b4d;border-radius:7px;background:#122b4d;color:#fff;white-space:nowrap;font-size:13px;font-weight:750;box-shadow:0 4px 12px #122b4d17}
+.header.mvHeader .headerCall svg{margin-left:6px;color:#e6d6b6;flex:none}.header.mvHeader .headerCall:hover{background:#244571;border-color:#244571}
+.mvHeader .mvMobilePhone,.mvHeader .hamburger{display:none;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;border:1px solid #e1e6ed;border-radius:7px;background:#fff;color:#14243c;cursor:pointer}
+.mvHeader .hamburger svg,.mvHeader .mvMobilePhone svg{flex:none}
+.header.mvHeader:not(.luxeScrolled) .hamburger{color:#14243c}
+.mvHeader :is(a,button):focus-visible,.mvDrawer :is(a,button):focus-visible{outline:3px solid #927645;outline-offset:4px}
+#accueil.hero{margin-top:0;padding-top:88px;min-height:clamp(610px,78vh,850px)}
+#accueil,#services,#apropos,#zones,#avis,#soumission{scroll-margin-top:calc(var(--mv-header-height) + 10px)}
+.mvDrawerBackdrop{position:fixed;inset:0;z-index:49;background:#071a348c;backdrop-filter:blur(3px)}
+.mvDrawerBackdrop[hidden]{display:none}
+.drawer.mvDrawer{position:fixed;inset:0 0 0 auto;width:min(410px,100vw);height:100dvh;max-height:100dvh;overflow:auto;overscroll-behavior:contain;z-index:50;padding:20px 23px calc(25px + env(safe-area-inset-bottom,0px));background:#fff;color:#14243c;gap:0;visibility:hidden;transform:translateX(105%);transition:transform .28s ease,visibility .28s;box-shadow:-10px 0 40px #071a3426}
+.drawer.mvDrawer.open{visibility:visible;transform:translateX(0)}
+.mvDrawerHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:33px}
+.mvDrawer .brand img{width:52px;height:52px}.mvDrawer .brand strong{font-size:20px}.mvDrawer .brand span{font-size:7px}
+.mvDrawer .close{position:static;flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid #e1e6ed;border-radius:7px;color:#14243c;background:white;cursor:pointer}
+.mvDrawerLabel{display:block;font-size:10px;font-weight:750;letter-spacing:.16em;color:#79633e;margin-bottom:9px}
+.mvDrawerLinks{display:grid}
+.mvDrawerLinks a{display:flex;align-items:center;gap:14px;border-bottom:1px solid #e5e9ef;padding:15px 0;min-height:54px;font-size:17px;font-weight:650}
+.mvDrawerLinks a svg{margin-left:auto;color:#927645;flex:none}.mvNavNo{font-size:11px;color:#79633e;font-weight:650}
+.mvDrawerContact{margin-top:30px;display:grid;gap:12px}
+.mvDrawer .mvDrawerQuote{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border-radius:7px;background:#122b4d;color:#fff;font-size:14px;font-weight:750;min-height:48px}
+.mvDrawer .mvDrawerTel,.mvDrawer .mvDrawerMail{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;min-height:36px}
+.mvDrawer .mvDrawerMail{overflow-wrap:anywhere}
+@media(max-width:1160px){:root{--mv-header-height:100px}.mvHeaderMain{height:70px;gap:14px;padding:0 24px}.mvHeader .brand img{width:53px;height:53px}.mvHeader .brand strong{font-size:21px}.mvHeader .desktopNav{gap:15px}.mvHeader .desktopNav a{font-size:12px}.header.mvHeader .headerCall{padding:0 12px;font-size:12px}.mvHeader .brand span{font-size:7px}}
+@media(max-width:1000px){.mvHeaderMain{grid-template-columns:minmax(0,1fr) auto}.mvHeader .desktopNav{display:none}.mvHeader .hamburger,.mvHeader .mvMobilePhone{display:inline-flex}.mvHeaderActions{justify-self:end}.mvHeader .brand img{width:54px;height:54px}}
+@media(max-width:600px){:root{--mv-header-height:70px}.mvTopbar{display:none}.mvHeaderMain{height:70px;padding:0 12px;gap:8px}.mvHeader .brand{gap:7px}.mvHeader .brand img{width:46px;height:46px}.mvHeader .brand strong{font-size:18px;letter-spacing:-.75px}.mvHeader .brand span{font-size:6.5px;letter-spacing:.015em;margin-top:4px}.mvHeaderActions{gap:5px}.mvHeader .mvMobilePhone{display:none}.header.mvHeader .headerCall{font-size:11px;min-height:42px;padding:0 9px;gap:0}.mvHeader .mvFree,.header.mvHeader .headerCall svg{display:none}.mvHeader .hamburger{min-width:42px;min-height:42px}.mvHeader .hamburger svg{width:22px}#accueil.hero{margin-top:0;padding-top:clamp(190px,52vw,270px);min-height:0}.mvDrawerHead{margin-bottom:25px}}
+@media(max-width:350px){.mvHeader .brand img{width:40px;height:40px}.mvHeader .brand strong{font-size:16px}.mvHeader .brand span{font-size:6px}.mvHeaderMain{padding:0 9px;gap:5px}.header.mvHeader .headerCall{padding:0 7px}.mvHeaderActions{gap:4px}}
+@media(prefers-reduced-motion:reduce){.mvHeader,.mvHeader .desktopNav a:after,.drawer.mvDrawer{transition:none!important}}
+</style>
+<style id="moventra-footer-premium">
+.mvFooter{background:#0b1c35;color:#e8edf5;padding:0 6vw;border-top:1px solid #243951}
+.mvFooterWrap{max-width:1240px;margin:0 auto}
+.mvFooterTop{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px;padding:55px 0 44px;border-bottom:1px solid #ffffff20}
+.mvFooterKicker{color:#d7c4a0;font-size:10px;font-weight:750;letter-spacing:.2em;display:block;margin-bottom:13px}
+.mvFooterTop h2{font-size:clamp(33px,4vw,54px);line-height:1.04;letter-spacing:-.05em;margin:0;color:#fff;font-weight:750}
+.mvFooterTop h2 em{font-style:normal;color:#e5d2af;font-weight:550}
+.mvFooterTop p{font-size:15px;line-height:1.7;color:#c1cddd;margin:15px 0 0;max-width:520px}
+.mvFooterActions{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.mvFooterCta,.mvFooterCall{display:flex;align-items:center;justify-content:center;gap:14px;min-height:48px;border-radius:7px;padding:12px 18px;font-size:13px;font-weight:750;white-space:nowrap;transition:background .2s}
+.mvFooterCta{background:#eee1c8;color:#132743}.mvFooterCta:hover{background:#fff0d4;color:#132743}
+.mvFooterCall{border:1px solid #ffffff3b;color:white}.mvFooterCall:hover{background:#ffffff12}
+.mvFooterGrid{display:grid;grid-template-columns:1.25fr 1.12fr .75fr 1.12fr;align-items:start;gap:clamp(20px,3vw,42px);padding:42px 0}
+.mvFooterIdentity{min-width:0}
+.mvFooterLogo{display:flex;align-items:center;gap:11px;color:white}
+.mvFooterLogo img{width:68px;height:68px;flex:none;border-radius:50%;object-fit:contain;background:white}
+.mvFooterLogo strong{display:block;font-size:23px;font-weight:850;font-style:italic;letter-spacing:-.045em;line-height:1}
+.mvFooterLogo span{display:block;font-size:8px;font-weight:750;letter-spacing:.06em;line-height:1.45;color:#d7c4a0;margin-top:7px}
+.mvFooterIdentity p{font-size:13px;line-height:1.8;color:#b9c8db;margin:20px 0 17px}
+.mvFooterTrust{display:flex;align-items:flex-start;gap:9px;color:#d7c4a0;font-size:11px;line-height:1.55}.mvFooterTrust svg{flex:none}
+.mvFooterColumn{display:flex;flex-direction:column;min-width:0;gap:10px}
+.mvFooterColumn h3{font-size:12px;color:#fff;font-weight:750;letter-spacing:.1em;text-transform:uppercase;margin:7px 0 9px}
+.mvFooterColumn a{color:#c2cfdf;font-size:13px;line-height:1.5;overflow-wrap:anywhere;transition:color .2s}
+.mvFooterColumn a:hover{color:#f4dfbc;text-decoration:underline;text-underline-offset:4px}
+.mvFooterContact a{display:flex;align-items:flex-start;gap:9px}.mvFooterContact svg{flex:none;color:#d7c4a0;margin-top:2px}
+.mvFooterContact span{min-width:0}
+.mvFooterBottom{border-top:1px solid #ffffff20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0 26px;font-size:11px;color:#b5c3d6}
+.mvFooterBack{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#e8d8b9;font-weight:650;white-space:nowrap}
+.mvFooter a:focus-visible{outline:2px solid #e8d8b9;outline-offset:4px}
+#services [id^="service-"]{scroll-margin-top:calc(var(--mv-header-height,88px) + 20px)}
+@media(max-width:1050px){.mvFooterGrid{grid-template-columns:1fr 1fr;gap:30px 40px}.mvFooterTop{gap:25px}}
+@media(max-width:600px){.mvFooter{padding:0 20px}.mvFooterTop{grid-template-columns:1fr;gap:22px;padding:36px 0 30px}.mvFooterTop h2{font-size:36px}.mvFooterTop p{font-size:13px}.mvFooterActions{width:100%;gap:8px}.mvFooterCta,.mvFooterCall{white-space:normal;min-height:48px}.mvFooterGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 18px;padding:30px 0}.mvFooterIdentity,.mvFooterContact{grid-column:1/-1}.mvFooterLogo img{width:60px;height:60px}.mvFooterColumn h3{font-size:11px}.mvFooterColumn a{font-size:12px}.mvFooterContact a{font-size:13px;min-height:30px}.mvFooterBottom{flex-direction:column;align-items:flex-start;gap:6px;padding:18px 0 34px}.mvFooterBack{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.mvFooter a{transition:none}}
+</style>
+<style id="moventra-layout-audit">
+/* Responsive layout fixes: no field, validation or quote submission changes. */
+#services .luxeGrid,#apropos .luxeAboutGrid,#zones .luxeZonesGrid{min-width:0}
+#zones .luxeZonesGrid{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+#zones .luxeZonesGrid>*{min-width:0}
+#zones .luxeMap{width:100%;min-width:0;max-width:100%;min-height:0;aspect-ratio:600/340}
+#soumission.quoteSection{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+#soumission.quoteSection>*{min-width:0}
+#soumission .quoteForm{grid-template-columns:repeat(2,minmax(0,1fr))}
+#soumission .quoteForm>*{min-width:0}
+#soumission .inventoryGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#soumission .inventoryGroup{min-width:0}
+#soumission .counterRow>span{min-width:0;overflow-wrap:anywhere}
+#soumission .counterRow>div{flex:none}
+#soumission .inventoryHeader>*{min-width:0}
+#soumission .contactCards a{overflow-wrap:anywhere}
+#soumission input,#soumission select,#soumission textarea{min-width:0;max-width:100%}
+.luxeCta{margin-top:22px;margin-bottom:38px}
+@media(max-width:900px){#zones .luxeZonesGrid,#soumission.quoteSection{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){#soumission .inventoryGrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+#accueil.hero{padding-top:clamp(165px,44vw,225px);padding-bottom:66px}
+#accueil .heroButtons .btn{min-height:48px;padding:11px 12px}
+#services.luxeSection,#apropos.luxeAbout,.luxeProcess,#zones.luxeZones{padding-top:44px;padding-bottom:44px}
+#services .luxeServiceBody{padding:17px}
+#services .luxeService p{margin-bottom:15px}
+#zones .luxeMap{aspect-ratio:1.35}
+#soumission .quoteForm{grid-template-columns:minmax(0,1fr);padding:clamp(12px,4vw,24px)}
+#soumission .inventorySection{padding:clamp(10px,3vw,18px)}
+#soumission .inventoryGroup{padding:10px}
+#soumission .counterRow{gap:5px}
+#soumission .counterRow>div{gap:4px}
+#soumission .counterRow button{width:30px;height:32px}
+.header.mvHeader:not(.luxeScrolled) .headerCall,.header.mvHeader .headerCall{font-size:11px;padding:0 9px;min-height:42px}
+#accueil .heroButtons .btn svg{flex:none}
+.luxeCta{margin:18px auto 30px}
+.mvFooterTop{padding:30px 0 26px}
+.mvFooterGrid{gap:22px 16px;padding:26px 0}
+}
+</style>
+<link rel="canonical" href="https://www.moventratransport.ca/soumission.html">
+<style id="moventra-service-menu">.mvServiceMenu{margin:16px 0 0;border-bottom:1px solid #e5e9ef}.mvServiceMenu summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:12px 0;cursor:pointer;font-weight:700;font-size:14px;color:#14243c;list-style:none}.mvServiceMenu summary::-webkit-details-marker{display:none}.mvServiceMenu summary span{color:#927645;font-size:19px}.mvServiceMenu[open] summary span{transform:rotate(45deg)}.mvServiceMenu>div{display:grid;gap:3px;padding-bottom:12px}.mvServiceMenu>div a{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;padding:8px 0;min-height:44px;color:#34465c}.mvServiceMenu a svg{color:#927645;flex:none}.mvServiceMenu summary:focus-visible{outline:2px solid #927645;outline-offset:3px}</style>
+<link rel="stylesheet" href="service-navigation.css?v=20261202-1">
+<style id="moventra-facebook">.mvTopbarInner .mvFacebookTop{color:#e4eaf4;display:inline-flex;align-items:center;gap:5px}.mvFacebookTop svg{color:#d7c4a0}.mvDrawer .mvFacebookDrawer{display:flex;align-items:center;gap:9px;min-height:44px;font-size:13px;font-weight:650;color:#14243c}.mvFacebookDrawer svg{color:#1877f2;flex:none}.mvFooter .mvFacebookFooter{display:flex;align-items:center;gap:9px;min-height:30px}.mvFacebookFooter svg{flex:none}.mvTopbarInner .mvFacebookTop:focus-visible,.mvFacebookDrawer:focus-visible,.mvFacebookFooter:focus-visible{outline:2px solid #d7c4a0;outline-offset:3px}@media(min-width:601px) and (max-width:800px){.mvTopbarInner .mvFacebookTop span{display:none}.mvTopbarInner>div{gap:13px}}</style>
+<style id="mv-vector-controls">
+.whatsappFloat{border-radius:14px;background:#128c4b;box-shadow:0 5px 18px #14243c25;border:1px solid #ffffff35}
+.whatsappFloat svg{display:block;flex:none}
+.whatsappFloat:hover{background:#087a3e}
+.whatsappFloat:focus-visible,.bottomBar a:focus-visible{outline:3px solid #b49a68;outline-offset:3px}
+.bottomBar a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;line-height:1.3}
+.bottomBar a svg{flex:none;width:20px;height:20px}
+@media(max-width:350px){.bottomBar a{gap:6px;font-size:14px}}
+</style>
+<style id="mv-quote-page-shell">.mvQuoteBreadcrumb{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:0 auto;padding:20px 0 4px;width:min(1240px,88vw);font-size:13px;color:#59697d}.mvQuoteBreadcrumb a{color:#244c78}.mvQuoteHeading{width:min(1240px,88vw);margin:12px auto 0;font-size:clamp(30px,4vw,52px);letter-spacing:-.04em;line-height:1.15;color:#14243c}.mvQuotePage{padding-bottom:20px}@media(max-width:600px){.mvQuoteBreadcrumb,.mvQuoteHeading{width:calc(100% - 40px)}.mvQuoteBreadcrumb{padding-top:16px}.mvQuoteHeading{margin-top:8px}}</style>
+</head>
+<body id="haut">
+<header class="header mvHeader">
+  <div class="mvTopbar"><div class="mvTopbarInner"><span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Montréal · Rive-Sud · Rive-Nord</span><div><a href="mailto:info@moventratransport.ca"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> info@moventratransport.ca</a><a href="tel:4382299722"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.86 19.86 0 0 1 3 5.18 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.72l.45 3a2 2 0 0 1-.57 1.76l-1.3 1.3a16 16 0 0 0 5.64 5.64l1.3-1.3a2 2 0 0 1 1.76-.57l3 .45A2 2 0 0 1 22 16.92Z"/></svg> 438-229-9722</a><a class="mvFacebookTop" href="https://www.facebook.com/MZTransportDemenagement" target="_blank" rel="noopener noreferrer" aria-label="Facebook (nouvel onglet)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.2-1.5 1.6-1.5h1.7V3.9a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.6v8H14Z"/></svg><span>Facebook</span></a></div></div></div>
+  <div class="mvHeaderMain">
+    <a href="index.html#accueil" class="brand" aria-label="Moventra Transport et Déménagement — accueil"><img src="logo.jpeg?v=20261202" alt="" width="60" height="60"><div class="mvBrandText"><strong>MOVENTRA</strong><span>TRANSPORT &amp; DÉMÉNAGEMENT</span></div></a>
+    <nav class="desktopNav" aria-label="Navigation principale"><a href="index.html#accueil">Accueil</a><details class="mvServicesDrop"><summary>Services <svg class="mvChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="mvSubmenu"><a class="mvAllServices" href="index.html#services">Voir tous les services <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a href="demenagement-residentiel.html">Déménagement résidentiel <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a href="demenagement-commercial.html">Déménagement commercial <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a href="emballage-deballage.html">Emballage et déballage <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a href="transport-pianos-coffres-forts.html">Pianos et coffres-forts <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a href="entreposage-stockage.html">Entreposage et stockage <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a href="montage-demontage-meubles.html">Montage et démontage <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a href="transport-livraison.html">Transport et livraison <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></details><a href="index.html#apropos">À propos</a><a href="index.html#zones">Nos secteurs</a><a href="index.html#avis">Avis clients</a></nav>
+    <div class="mvHeaderActions"><a class="mvMobilePhone" href="tel:4382299722" aria-label="Appeler Moventra"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.86 19.86 0 0 1 3 5.18 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.72l.45 3a2 2 0 0 1-.57 1.76l-1.3 1.3a16 16 0 0 0 5.64 5.64l1.3-1.3a2 2 0 0 1 1.76-.57l3 .45A2 2 0 0 1 22 16.92Z"/></svg></a><a class="headerCall" href="#soumission">Soumission <span class="mvFree">gratuite</span><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><button type="button" class="hamburger" id="openMenu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M9 17h11"/></svg></button></div>
+  </div>
+</header>
+<div class="mvDrawerBackdrop" id="mvDrawerBackdrop" hidden></div>
+<nav class="drawer mvDrawer" id="drawer" aria-label="Navigation mobile" aria-hidden="true" inert>
+  <div class="mvDrawerHead"><a href="index.html#accueil" class="brand" aria-label="Moventra — accueil"><img src="logo.jpeg?v=20261202" alt="" width="60" height="60"><div class="mvBrandText"><strong>MOVENTRA</strong><span>TRANSPORT &amp; DÉMÉNAGEMENT</span></div></a><button type="button" class="close" id="closeMenu" aria-label="Fermer le menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <span class="mvDrawerLabel">NAVIGATION</span>
+  <div class="mvDrawerLinks"><a href="index.html#accueil"><span class="mvNavNo">01</span>Accueil<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><details class="mvServiceMenu"><summary><span class="mvNavNo">02</span>Services <svg class="mvChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="mvSubmenu"><a class="mvAllServices" href="index.html#services">Voir tous les services <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a href="demenagement-residentiel.html">Déménagement résidentiel <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a href="demenagement-commercial.html">Déménagement commercial <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a href="emballage-deballage.html">Emballage et déballage <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a href="transport-pianos-coffres-forts.html">Pianos et coffres-forts <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a href="entreposage-stockage.html">Entreposage et stockage <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a href="montage-demontage-meubles.html">Montage et démontage <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a href="transport-livraison.html">Transport et livraison <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></details><a href="index.html#apropos"><span class="mvNavNo">03</span>À propos<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a href="index.html#zones"><span class="mvNavNo">04</span>Nos secteurs<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a href="index.html#avis"><span class="mvNavNo">05</span>Avis clients<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+  
+  <div class="mvDrawerContact"><span class="mvDrawerLabel">PARLONS DE VOTRE PROJET</span><a class="mvDrawerQuote" href="#soumission">Obtenir une soumission gratuite <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="mvDrawerTel" href="tel:4382299722"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.86 19.86 0 0 1 3 5.18 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.72l.45 3a2 2 0 0 1-.57 1.76l-1.3 1.3a16 16 0 0 0 5.64 5.64l1.3-1.3a2 2 0 0 1 1.76-.57l3 .45A2 2 0 0 1 22 16.92Z"/></svg> 438-229-9722</a><a class="mvDrawerMail" href="mailto:info@moventratransport.ca"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> info@moventratransport.ca</a><a class="mvFacebookDrawer" href="https://www.facebook.com/MZTransportDemenagement" target="_blank" rel="noopener noreferrer" aria-label="Suivez-nous sur Facebook (nouvel onglet)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.2-1.5 1.6-1.5h1.7V3.9a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.6v8H14Z"/></svg><span>Suivez-nous sur Facebook</span></a></div>
+</nav>
+
+<main class="mvQuotePage"><nav class="mvQuoteBreadcrumb" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">›</span><span aria-current="page">Soumission gratuite</span></nav><h1 class="mvQuoteHeading">Votre soumission gratuite</h1>
+<section id="soumission" class="quoteSection">
+  <div class="quoteIntro"><span class="eyebrow dark">Soumission gratuite</span><h2>Parlez-nous de votre déménagement</h2><p>Votre demande sera enregistrée dans le système d’administration et le responsable pourra recevoir une notification sur son téléphone.</p><div class="contactCards"><a href="tel:4382299722"><b>📞 Téléphone</b><span>438-229-9722</span></a><a href="mailto:info@moventratransport.ca"><b>✉ Email</b><span>info@moventratransport.ca</span></a></div></div>
+  <form id="quoteForm" class="quoteForm">
+    <label>Nom complet<input name="name" required placeholder="Votre nom"></label>
+    <label>Téléphone<input name="phone" required inputmode="tel" placeholder="514 000-0000"></label>
+    <label>Email<input name="email" type="email" placeholder="votre@email.com"></label>
+    <label>Service<select name="service" required><option value="">Choisir un service</option><option>Déménagement résidentiel</option><option>Déménagement commercial</option><option>Montage et démontage</option><option>Transport</option><option>Livraison</option></select></label>
+    <label>Adresse de départ<input name="address" required placeholder="Adresse de départ"></label>
+    <label>Adresse d’arrivée<input name="destination" placeholder="Adresse d’arrivée"></label>
+    <label>Date souhaitée<input name="date" type="date"></label>
+    <label>Type de logement<select name="propertyType"><option value="">Sélectionner</option><option>Appartement</option><option>Condo</option><option>Maison</option><option>Bureau / commerce</option><option>Autre</option></select></label>
+    <label>Étage de départ<input name="startFloor" placeholder="Ex. 3e étage"></label>
+    <label>Étage d’arrivée<input name="endFloor" placeholder="Ex. Rez-de-chaussée"></label>
+    <label>Ascenseur au départ<select name="startElevator"><option value="">Sélectionner</option><option>Oui</option><option>Non</option><option>Monte-charge</option></select></label>
+    <label>Ascenseur à l’arrivée<select name="endElevator"><option value="">Sélectionner</option><option>Oui</option><option>Non</option><option>Monte-charge</option></select></label>
+    <label>Nombre de pièces<input name="rooms" type="number" min="0" max="30" value="1"></label>
+    <label>Distance camion → porte<select name="doorDistance"><option value="">Sélectionner</option><option>Moins de 10 m</option><option>10 à 25 m</option><option>25 à 50 m</option><option>Plus de 50 m</option></select></label>
+
+    <section class="inventorySection full" aria-labelledby="inventoryTitle">
+      <div class="inventoryHeader"><div><span class="inventoryEyebrow">Inventaire</span><h3 id="inventoryTitle">Inventaire à déménager</h3><p>Utilisez les boutons − et +. Vous pouvez laisser les éléments à zéro.</p></div></div>
+      <div id="inventoryGrid" class="inventoryGrid">
+        <div class="inventoryGroup"><h4>🍳 Cuisine</h4>
+          <div class="counterRow" data-item="refrigerateur" data-label="Réfrigérateur" data-volume="1.2"><span>Réfrigérateur</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_refrigerateur" value="0"></div></div>
+          <div class="counterRow" data-item="poele" data-label="Poêle" data-volume="0.8"><span>Poêle</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_poele" value="0"></div></div>
+          <div class="counterRow" data-item="laveVaisselle" data-label="Lave-vaisselle" data-volume="0.6"><span>Lave-vaisselle</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_laveVaisselle" value="0"></div></div>
+          <div class="counterRow" data-item="tableCuisine" data-label="Table de cuisine" data-volume="1.0"><span>Table de cuisine</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_tableCuisine" value="0"></div></div>
+          <div class="counterRow" data-item="chaises" data-label="Chaises" data-volume="0.18"><span>Chaises</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_chaises" value="0"></div></div>
+          <div class="counterRow" data-item="microOndes" data-label="Micro-ondes" data-volume="0.15"><span>Micro-ondes</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_microOndes" value="0"></div></div>
+        </div>
+        <div class="inventoryGroup"><h4>🛋 Salon</h4>
+          <div class="counterRow" data-item="divan" data-label="Divan" data-volume="1.8"><span>Divan</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_divan" value="0"></div></div>
+          <div class="counterRow" data-item="divanLit" data-label="Divan-lit" data-volume="2.2"><span>Divan-lit</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_divanLit" value="0"></div></div>
+          <div class="counterRow" data-item="fauteuil" data-label="Fauteuil" data-volume="0.8"><span>Fauteuil</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_fauteuil" value="0"></div></div>
+          <div class="counterRow" data-item="meubleTv" data-label="Meuble TV" data-volume="0.7"><span>Meuble TV</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_meubleTv" value="0"></div></div>
+          <div class="counterRow" data-item="television" data-label="Télévision" data-volume="0.25"><span>Télévision</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_television" value="0"></div></div>
+          <div class="counterRow" data-item="tableSalon" data-label="Table de salon" data-volume="0.35"><span>Table de salon</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_tableSalon" value="0"></div></div>
+        </div>
+        <div class="inventoryGroup"><h4>🛏 Chambre</h4>
+          <div class="counterRow" data-item="litSimple" data-label="Lit simple" data-volume="1.0"><span>Lit simple</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_litSimple" value="0"></div></div>
+          <div class="counterRow" data-item="litDouble" data-label="Lit double / queen" data-volume="1.7"><span>Lit double / queen</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_litDouble" value="0"></div></div>
+          <div class="counterRow" data-item="litKing" data-label="Lit king" data-volume="2.1"><span>Lit king</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_litKing" value="0"></div></div>
+          <div class="counterRow" data-item="commode" data-label="Commode" data-volume="0.75"><span>Commode</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_commode" value="0"></div></div>
+          <div class="counterRow" data-item="armoire" data-label="Armoire" data-volume="1.2"><span>Armoire</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_armoire" value="0"></div></div>
+          <div class="counterRow" data-item="chevet" data-label="Table de chevet" data-volume="0.25"><span>Table de chevet</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_chevet" value="0"></div></div>
+        </div>
+        <div class="inventoryGroup"><h4>🧺 Buanderie et bureau</h4>
+          <div class="counterRow" data-item="laveuse" data-label="Laveuse" data-volume="0.65"><span>Laveuse</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_laveuse" value="0"></div></div>
+          <div class="counterRow" data-item="secheuse" data-label="Sécheuse" data-volume="0.65"><span>Sécheuse</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_secheuse" value="0"></div></div>
+          <div class="counterRow" data-item="bureau" data-label="Bureau" data-volume="0.8"><span>Bureau</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_bureau" value="0"></div></div>
+          <div class="counterRow" data-item="chaiseBureau" data-label="Chaise de bureau" data-volume="0.25"><span>Chaise de bureau</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_chaiseBureau" value="0"></div></div>
+          <div class="counterRow" data-item="bibliotheque" data-label="Bibliothèque" data-volume="0.7"><span>Bibliothèque</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_bibliotheque" value="0"></div></div>
+        </div>
+        <div class="inventoryGroup"><h4>📦 Boîtes et objets spéciaux</h4>
+          <div class="counterRow" data-item="boites" data-label="Boîtes" data-volume="0.10"><span>Boîtes</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_boites" value="0"></div></div>
+          <div class="counterRow" data-item="piano" data-label="Piano" data-volume="2.0" data-heavy="1"><span>Piano</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_piano" value="0"></div></div>
+          <div class="counterRow" data-item="coffreFort" data-label="Coffre-fort" data-volume="0.8" data-heavy="1"><span>Coffre-fort</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_coffreFort" value="0"></div></div>
+          <div class="counterRow" data-item="tableBillard" data-label="Table de billard" data-volume="3.0" data-heavy="1"><span>Table de billard</span><div><button type="button" data-minus>−</button><output>0</output><button type="button" data-plus>+</button><input type="hidden" name="inv_tableBillard" value="0"></div></div>
+        </div>
+      </div>
+      <label class="full inventoryOther">📦 Objets spéciaux<textarea name="inventoryOther" rows="3" placeholder="Aquarium, coffre ancien, statue, miroir, tapis roulant, équipement de gym ou tout autre objet particulier..."></textarea></label>
+    </section>
+
+    <label class="full">📝 Informations complémentaires<textarea name="message" rows="5" placeholder="Stationnement, accès au bâtiment, code d’entrée, heure souhaitée, consignes particulières ou toute autre information utile..."></textarea></label>
+    <p class="full formHelpText">Toutes ces informations nous permettent de préparer un devis plus précis et d’organiser votre déménagement dans les meilleures conditions.</p><button id="submitBtn" class="full" type="submit">Envoyer ma demande</button><p id="formStatus" class="full" aria-live="polite"></p>
+  </form>
+</section>
+</main>
+
+<div class="bottomBar"><a href="tel:4382299722"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.86 19.86 0 0 1 3 5.18 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.72l.45 3a2 2 0 0 1-.57 1.76l-1.3 1.3a16 16 0 0 0 5.64 5.64l1.3-1.3a2 2 0 0 1 1.76-.57l3 .45A2 2 0 0 1 22 16.92Z"/></svg><span>Appeler</span></a><a href="#soumission"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 9h6m-6 4h6m-6 4h4"/></svg><span>Soumission</span></a></div>
+<footer class="mvFooter" aria-label="Pied de page Moventra">
+  <div class="mvFooterWrap">
+    <div class="mvFooterTop">
+      <div><span class="mvFooterKicker">VOTRE PROCHAIN CHAPITRE</span><h2>Un nouveau départ.<br><em>Parlons-en.</em></h2><p>Préparons ensemble votre déménagement, du premier carton à votre nouvelle adresse.</p></div>
+      <div class="mvFooterActions"><a class="mvFooterCta" href="#soumission">Obtenir une soumission gratuite <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="mvFooterCall" href="tel:4382299722"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.86 19.86 0 0 1 3 5.18 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.72l.45 3a2 2 0 0 1-.57 1.76l-1.3 1.3a16 16 0 0 0 5.64 5.64l1.3-1.3a2 2 0 0 1 1.76-.57l3 .45A2 2 0 0 1 22 16.92Z"/></svg> 438-229-9722</a></div>
+    </div>
+    <div class="mvFooterGrid">
+      <div class="mvFooterIdentity">
+        <a class="mvFooterLogo" href="index.html#accueil" aria-label="Moventra Transport et Déménagement, accueil"><img src="logo.jpeg?v=20261202" alt="" width="76" height="76" loading="lazy"><div><strong>MOVENTRA</strong><span>TRANSPORT &amp; DÉMÉNAGEMENT</span></div></a>
+        <p>Une équipe professionnelle pour votre déménagement résidentiel et commercial, votre transport et vos besoins spécialisés dans le Grand Montréal.</p>
+        <div class="mvFooterTrust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Assurance cargo et responsabilité civile</span></div>
+      </div>
+      <nav class="mvFooterColumn" aria-label="Services en pied de page"><h3>Nos services</h3><a href="demenagement-residentiel.html">Déménagement résidentiel</a><a href="demenagement-commercial.html">Déménagement commercial</a><a href="emballage-deballage.html">Emballage et déballage</a><a href="transport-pianos-coffres-forts.html">Pianos et coffres-forts</a><a href="entreposage-stockage.html">Entreposage et stockage</a><a href="montage-demontage-meubles.html">Montage et démontage</a><a href="transport-livraison.html">Transport et livraison</a></nav>
+      <nav class="mvFooterColumn" aria-label="Navigation en pied de page"><h3>Découvrir</h3><a href="index.html#accueil">Accueil</a><a href="index.html#apropos">À propos de Moventra</a><a href="index.html#zones">Zones desservies</a><a href="index.html#avis">Avis clients</a><a href="#soumission">Soumission gratuite</a></nav>
+      <div class="mvFooterColumn mvFooterContact"><h3>Contact</h3><a href="tel:4382299722"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.86 19.86 0 0 1 3 5.18 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.72l.45 3a2 2 0 0 1-.57 1.76l-1.3 1.3a16 16 0 0 0 5.64 5.64l1.3-1.3a2 2 0 0 1 1.76-.57l3 .45A2 2 0 0 1 22 16.92Z"/></svg><span>438-229-9722</span></a><a href="mailto:info@moventratransport.ca"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>info@moventratransport.ca</span></a><a href="index.html#zones"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Montréal · Laval<br>Rive-Sud · Rive-Nord</span></a><a href="https://wa.me/14382299722?text=Bonjour%20Moventra%20Transport%2C%20je%20voudrais%20une%20soumission." target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.2 7.7L3 21l1.8-5.1a8.5 8.5 0 1 1 15.7-4.4Z"/><path d="M8 10h8m-8 4h5"/></svg><span>Écrivez-nous sur WhatsApp</span></a><a class="mvFooterReview" href="https://search.google.com/local/writereview?placeid=ChIJUxpy-Yact0oReOYLMgS4mbI" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.6 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3-4.6-4.4 6.3-.9Z"/></svg><span>Laisser un avis sur Google</span></a><a class="mvFacebookFooter" href="https://www.facebook.com/MZTransportDemenagement" target="_blank" rel="noopener noreferrer" aria-label="Suivez-nous sur Facebook (nouvel onglet)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.2-1.5 1.6-1.5h1.7V3.9a22 22 0 0 0-2.5-.1c-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.6v8H14Z"/></svg><span>Suivez-nous sur Facebook</span></a></div>
+    </div>
+    <div class="mvFooterBottom"><span>© <span id="mvFooterYear">2026</span> Moventra Transport &amp; Déménagement. Tous droits réservés.</span><a class="mvFooterBack" href="#haut">Retour en haut <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a></div>
+  </div>
+</footer>
+<script src="webhook-config.js?v=moventra-design-restore-1"></script>
+<script type="module" src="app.js?v=email-complet-20260720-1"></script><script src="pwa.js?v=moventra-design-restore-1"></script>
+<script id="moventra-header-interactions">
+(function(){
+ const drawer=document.getElementById('drawer'),open=document.getElementById('openMenu'),close=document.getElementById('closeMenu'),backdrop=document.getElementById('mvDrawerBackdrop');
+ const header=document.querySelector('.mvHeader'),desktop=window.matchMedia('(min-width:1001px)');
+ let oldOverflow='',lastFocus=null;
+ const isOpen=()=>drawer.classList.contains('open');
+ function setOpen(value,restore=true){
+  if(value===isOpen())return;
+  if(value){lastFocus=document.activeElement;oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';drawer.inert=false;drawer.setAttribute('aria-hidden','false');backdrop.hidden=false;drawer.classList.add('open');open.setAttribute('aria-expanded','true');close.focus();}
+  else{drawer.classList.remove('open');open.setAttribute('aria-expanded','false');backdrop.hidden=true;document.body.style.overflow=oldOverflow;if(restore&&lastFocus&&lastFocus.isConnected)lastFocus.focus();else if(drawer.contains(document.activeElement))document.activeElement.blur();drawer.inert=true;drawer.setAttribute('aria-hidden','true');}
+ }
+ open.addEventListener('click',()=>setOpen(true));close.addEventListener('click',()=>setOpen(false));backdrop.addEventListener('click',()=>setOpen(false));
+ drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setOpen(false,a.getAttribute('href').startsWith('#')?false:true)));
+ document.addEventListener('keydown',e=>{
+  if(!isOpen())return;
+  if(e.key==='Escape'){e.preventDefault();setOpen(false);return;}
+  if(e.key==='Tab'){
+   const targets=[...drawer.querySelectorAll('a[href],button:not([disabled]),summary')].filter(el=>el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden'),first=targets[0],last=targets[targets.length-1];
+   if(e.shiftKey&&(document.activeElement===first||!drawer.contains(document.activeElement))){e.preventDefault();last.focus();}
+   else if(!e.shiftKey&&(document.activeElement===last||!drawer.contains(document.activeElement))){e.preventDefault();first.focus();}
+  }
+ });
+ if(desktop.addEventListener)desktop.addEventListener('change',e=>{if(e.matches)setOpen(false,false);});
+ else if(desktop.addListener)desktop.addListener(e=>{if(e.matches)setOpen(false,false);});
+})();
+</script>
+<script id="moventra-luxe-interactions">(function(){const header=document.querySelector('.header');const sync=()=>header.classList.toggle('luxeScrolled',window.scrollY>25);sync();window.addEventListener('scroll',sync,{passive:true});})();</script>
+<script id="moventra-footer-year">(function(){document.getElementById('mvFooterYear').textContent=String(new Date().getFullYear());})();</script>
+<script id="mv-service-dropdown">
+(function(){
+ const menu=document.querySelector('.mvServicesDrop'),mobile=document.querySelector('.mvDrawerLinks>.mvServiceMenu');
+ const summary=menu.querySelector('summary');
+ document.addEventListener('pointerdown',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;summary.focus();e.preventDefault();}});
+ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.open=false;}));
+ menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))menu.open=false;});
+ const bp=matchMedia('(min-width:1001px)');
+ const reset=()=>{menu.open=false;if(mobile)mobile.open=false;};
+ if(bp.addEventListener)bp.addEventListener('change',reset);else if(bp.addListener)bp.addListener(reset);
+})();
+</script>
+</body></html>
