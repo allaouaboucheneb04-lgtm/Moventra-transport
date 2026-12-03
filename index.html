@@ -15,6 +15,17 @@
   <meta name="apple-mobile-web-app-title" content="Moventra">
   <link rel="stylesheet" href="style.css?v=moventra1">
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <style>
+    /* Video publicitaire Moventra : dans le hero, sans masquer les boutons de soumission. */
+    .heroMedia{position:relative;z-index:2;min-width:0;width:100%;max-width:680px;justify-self:end;margin:0;border:1px solid rgba(255,255,255,.24);border-radius:22px;overflow:hidden;background:#041b3a;box-shadow:0 24px 70px rgba(0,0,0,.30)}
+    .heroMedia video{width:100%;aspect-ratio:16/9;object-fit:contain;display:block;background:#041b3a}
+    .heroMedia figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;color:#e6f0ff;font-size:13px;font-weight:700}
+    .heroMedia figcaption span:last-child{font-weight:400;color:#bfd6ff;white-space:nowrap}
+    #accueil.hero{column-gap:clamp(24px,4vw,64px)}
+    @media(max-width:900px){.heroMedia{justify-self:center;margin:18px auto 12px;max-width:650px}.hero{row-gap:16px}}
+    @media(max-width:600px){.heroMedia{margin:6px 0 20px;border-radius:15px}.heroMedia figcaption{font-size:11px;padding:10px 12px}.hero{min-height:0;padding-bottom:65px}}
+  </style>
 </head>
 <body>
 <header class="header">
@@ -35,7 +46,33 @@
     <div class="heroButtons"><a class="btn primary" href="#soumission">Obtenir une soumission</a><a class="btn ghost" href="tel:4382299722">📞 438-229-9722</a></div>
     <div class="heroBadges"><span>✓ Service rapide</span><span>✓ Équipe professionnelle</span><span>✓ Prix compétitifs</span></div>
   </div>
-  <div class="heroLogoCard"><img src="logo.jpeg" alt="Logo Moventra Transport"></div>
+  <figure class="heroMedia" aria-label="Présentation de Moventra Transport">
+    <video id="moventraHeroVideo" muted playsinline loop controls preload="metadata" poster="logo.jpeg" aria-label="Vidéo promotionnelle Moventra Transport, 15 secondes">
+      <source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JXjhO9Fg1XZE0j4PFAAo7kkRMk/9a5d91a1-7c47-44ec-8687-4559772c2f2b.mp4" type="video/mp4">
+      Votre navigateur ne peut pas lire cette vidéo.
+    </video>
+    <figcaption><span>Découvrez nos services en vidéo</span><span>15 secondes</span></figcaption>
+  </figure>
+  <script>
+    (function () {
+      var video = document.getElementById('moventraHeroVideo');
+      if (!video || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      video.defaultMuted = true;
+      video.muted = true;
+      var started = false;
+      function start() {
+        if (started) return;
+        started = true;
+        video.play().catch(function () {});
+      }
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          if (entries.some(function (entry) { return entry.isIntersecting; })) { observer.disconnect(); start(); }
+        }, { threshold: 0.25 });
+        observer.observe(video);
+      } else start();
+    })();
+  </script>
 </section>
 
 <section class="quickStrip"><div><strong>Résidentiel</strong><span>Maison, condo, appartement</span></div><div><strong>Commercial</strong><span>Bureaux et commerces</span></div><div><strong>Transport</strong><span>Local et longue distance</span></div><div><strong>Livraison</strong><span>Rapide et sécuritaire</span></div></section>
