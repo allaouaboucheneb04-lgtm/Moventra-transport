@@ -16,15 +16,77 @@
   <link rel="stylesheet" href="style.css?v=moventra1">
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
-  <style>
-    /* Video publicitaire Moventra : dans le hero, sans masquer les boutons de soumission. */
-    .heroMedia{position:relative;z-index:2;min-width:0;width:100%;max-width:680px;justify-self:end;margin:0;border:1px solid rgba(255,255,255,.24);border-radius:22px;overflow:hidden;background:#041b3a;box-shadow:0 24px 70px rgba(0,0,0,.30)}
-    .heroMedia video{width:100%;aspect-ratio:16/9;object-fit:contain;display:block;background:#041b3a}
-    .heroMedia figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;color:#e6f0ff;font-size:13px;font-weight:700}
-    .heroMedia figcaption span:last-child{font-weight:400;color:#bfd6ff;white-space:nowrap}
-    #accueil.hero{column-gap:clamp(24px,4vw,64px)}
-    @media(max-width:900px){.heroMedia{justify-self:center;margin:18px auto 12px;max-width:650px}.hero{row-gap:16px}}
-    @media(max-width:600px){.heroMedia{margin:6px 0 20px;border-radius:15px}.heroMedia figcaption{font-size:11px;padding:10px 12px}.hero{min-height:0;padding-bottom:65px}}
+  <style id="moventra-cinema-design">
+    /* Cinematic homepage — no changes to the quote form or its integration. */
+    :root{--blue:#1149b6;--blue2:#2568e7;--navy:#071a34;--ink:#14233a}
+    body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .header{height:80px;padding:0 clamp(20px,5vw,88px);gap:30px}
+    .brand strong{font-size:21px;letter-spacing:-.8px}
+    .brand span{font-size:10px;letter-spacing:.29em;font-weight:700;margin-top:5px}
+    .brand img{width:52px;height:52px;border-radius:10px}
+    .headerCall{border-radius:9px;padding:12px 19px}
+    .desktopNav{gap:clamp(16px,2vw,30px)}
+    #accueil.hero{isolation:isolate;display:flex;align-items:center;min-height:clamp(640px,78vh,860px);padding:88px clamp(24px,7vw,120px) 112px;overflow:hidden;background:#071a34;position:relative}
+    #accueil.hero:before{display:none}
+    #accueil .cinemaBackground,#accueil .cinemaBackground video,#accueil .cinemaShade{position:absolute;inset:0;width:100%;height:100%}
+    #accueil .cinemaBackground{z-index:-2;pointer-events:none;overflow:hidden;background:#071a34 url('https://d2ol7oe51mr4n9.cloudfront.net/user_3JXjhO9Fg1XZE0j4PFAAo7kkRMk/9d4d034f-aaea-4e13-a18e-b6149b795615.jpg') center center/cover no-repeat}
+    #accueil .cinemaBackground video{object-fit:cover;object-position:center;display:block}
+    #accueil .cinemaShade{z-index:-1;background:linear-gradient(90deg,rgba(3,14,32,.96) 0%,rgba(4,18,39,.88) 31%,rgba(4,18,39,.49) 64%,rgba(4,18,39,.12) 100%),linear-gradient(0deg,rgba(3,14,32,.52),transparent 44%)}
+    #accueil .heroContent{width:100%;max-width:690px;z-index:1}
+    #accueil .eyebrow{display:inline-flex;align-items:center;gap:10px;color:#d1e5ff;font-size:12px;letter-spacing:.13em;font-weight:750;margin-bottom:22px}
+    #accueil .eyebrow:before{content:"";width:28px;height:2px;background:#6ca9ff}
+    #accueil h1{font-size:clamp(44px,5.7vw,82px);line-height:1.01;letter-spacing:-.058em;font-weight:800;margin:0 0 24px;max-width:680px}
+    #accueil h1 em{display:block;color:#bcd8ff;font-style:normal}
+    #accueil p{font-size:clamp(17px,1.45vw,21px);font-weight:400;line-height:1.65;color:#e4edf9;max-width:520px;margin:0}
+    #accueil .heroButtons{display:flex;gap:12px;margin:30px 0 30px}
+    #accueil .heroButtons .btn{min-height:54px;padding:13px 22px;border-radius:9px;font-weight:750;gap:12px}
+    #accueil .heroButtons .primary{background:#f7faff;color:#0c3f9d;box-shadow:0 10px 30px #0003}
+    #accueil .heroButtons .primary:hover{background:#dceaff}
+    #accueil .heroButtons .ghost{background:#0a1d3566;border-color:#b9d0f288}
+    #accueil .heroButtons .ghost:hover{background:#142b4b}
+    #accueil .heroBadges{display:flex;gap:14px 20px;font-size:13px;font-weight:650;color:#e4efff}
+    #accueil .heroBadges span{display:inline-flex;align-items:center;gap:7px}
+    #accueil .heroBadges span:before{content:"";width:6px;height:6px;border-radius:50%;background:#8fbcff;flex:none}
+    .cinemaControl{position:absolute;z-index:3;bottom:28px;right:clamp(24px,5vw,88px);display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:10px 15px;border:1px solid #fff7;border-radius:99px;background:#071a34b8;color:#fff;font:600 12px/1.2 system-ui,sans-serif;cursor:pointer}
+    .cinemaControl[hidden]{display:none}
+    .cinemaControl:focus-visible,#accueil a:focus-visible{outline:3px solid #b9d8ff;outline-offset:4px}
+    .cinemaControl svg{width:15px;height:15px;flex:none}
+    .cinemaControl .playIcon{display:none}
+    .cinemaControl[data-paused="true"] .playIcon{display:block}
+    .cinemaControl[data-paused="true"] .pauseIcon{display:none}
+    .quickStrip{max-width:1240px;margin:0 auto;background:#fff;box-shadow:none;border-radius:0;border-bottom:1px solid #e1e9f3;padding:14px 0;grid-template-columns:repeat(4,minmax(0,1fr))}
+    .quickStrip div{padding:20px 25px}
+    .quickStrip strong{font-size:16px;letter-spacing:-.025em}
+    .quickStrip span{font-size:13px;line-height:1.5}
+    .sectionHead h2,.aboutText h2,.zonesSection h2,.quoteIntro h2{letter-spacing:-.04em}
+    .serviceCard{border-radius:16px;box-shadow:none}
+    .serviceCard:hover{box-shadow:0 12px 32px #0b2f6614}
+    .sectionHead>span{color:#1149b6;font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:750}
+    .sectionHead.light>span{color:#bcd8ff}
+    @media(max-width:900px){
+      .header{height:72px}.brand img{width:48px;height:48px}
+      #accueil.hero{min-height:670px;padding:80px 28px 100px}
+      #accueil .heroContent{max-width:620px}
+      #accueil .cinemaShade{background:linear-gradient(90deg,rgba(3,14,32,.92),rgba(3,14,32,.64) 60%,rgba(3,14,32,.30)),linear-gradient(0deg,rgba(3,14,32,.55),transparent 45%)}
+      .quickStrip{margin:0;grid-template-columns:1fr 1fr;padding:0 15px}
+      .quickStrip div{padding:19px 15px;border-bottom:1px solid #e1e9f3}.quickStrip div:nth-child(2){border-right:0}.quickStrip div:nth-child(3),.quickStrip div:nth-child(4){border-bottom:0}
+    }
+    @media(max-width:600px){
+      .header{height:68px;padding:0 16px}
+      #accueil.hero{min-height:0;padding:clamp(190px,52vw,270px) 20px 76px;align-items:flex-end}
+      #accueil .cinemaBackground{height:100%}
+      #accueil .cinemaBackground video{height:52%;object-position:center}
+      #accueil .cinemaBackground{background-size:100% auto;background-position:top center;background-repeat:no-repeat}
+      #accueil .cinemaShade{background:linear-gradient(180deg,rgba(7,26,52,.04) 0%,rgba(7,26,52,.18) 14%,rgba(7,26,52,.95) 39%,#071a34 58%)}
+      #accueil .eyebrow{font-size:10px;margin-bottom:13px;letter-spacing:.08em}
+      #accueil h1{font-size:clamp(38px,10vw,53px);letter-spacing:-.055em;margin-bottom:16px}
+      #accueil p{font-size:16px;line-height:1.55}
+      #accueil .heroButtons{margin:22px 0;gap:10px}
+      #accueil .heroButtons .btn{width:100%;min-height:50px}
+      #accueil .heroBadges{display:flex;gap:8px 15px;font-size:11px}
+      .cinemaControl{bottom:17px;right:20px}
+    }
+    @media(prefers-reduced-motion:reduce){#accueil .cinemaBackground video{display:none}.cinemaControl{display:none!important}.serviceCard{transition:none}}
   </style>
 </head>
 <body>
@@ -38,39 +100,72 @@
 
 <main>
 <section id="accueil" class="hero">
-  <div class="heroOverlay"></div>
-  <div class="heroContent">
-    <span class="eyebrow">Montréal • Rive-Sud • Rive-Nord</span>
-    <h1>Votre déménagement, entre de bonnes mains.</h1>
-    <p>Déménagement résidentiel et commercial, montage, transport et livraison. Une équipe rapide, professionnelle et attentive à vos biens.</p>
-    <div class="heroButtons"><a class="btn primary" href="#soumission">Obtenir une soumission</a><a class="btn ghost" href="tel:4382299722">📞 438-229-9722</a></div>
-    <div class="heroBadges"><span>✓ Service rapide</span><span>✓ Équipe professionnelle</span><span>✓ Prix compétitifs</span></div>
-  </div>
-  <figure class="heroMedia" aria-label="Présentation de Moventra Transport">
-    <video id="moventraHeroVideo" muted playsinline loop controls preload="metadata" poster="logo.jpeg" aria-label="Vidéo promotionnelle Moventra Transport, 15 secondes">
-      <source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JXjhO9Fg1XZE0j4PFAAo7kkRMk/9a5d91a1-7c47-44ec-8687-4559772c2f2b.mp4" type="video/mp4">
-      Votre navigateur ne peut pas lire cette vidéo.
+  <div class="cinemaBackground" aria-hidden="true">
+    <video id="moventraHeroVideo" muted playsinline loop preload="none" tabindex="-1" disablepictureinpicture poster="https://d2ol7oe51mr4n9.cloudfront.net/user_3JXjhO9Fg1XZE0j4PFAAo7kkRMk/9d4d034f-aaea-4e13-a18e-b6149b795615.jpg">
+      <source data-src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JXjhO9Fg1XZE0j4PFAAo7kkRMk/88b59b5f-22e3-43bb-9fac-51eae1eb387e.mp4" type="video/mp4">
     </video>
-    <figcaption><span>Découvrez nos services en vidéo</span><span>15 secondes</span></figcaption>
-  </figure>
+  </div>
+  <div class="cinemaShade" aria-hidden="true"></div>
+  <div class="heroContent">
+    <span class="eyebrow">Montréal · Rive-Sud · Rive-Nord</span>
+    <h1>Votre déménagement.<em>Entre de bonnes mains.</em></h1>
+    <p>Du premier carton à votre nouvelle adresse, une équipe professionnelle pour votre déménagement résidentiel ou commercial, votre transport et vos livraisons.</p>
+    <div class="heroButtons">
+      <a class="btn primary" href="#soumission">Obtenir ma soumission gratuite <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      <a class="btn ghost" href="tel:4382299722"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.86 19.86 0 0 1 3 5.18 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.72l.45 3a2 2 0 0 1-.57 1.76l-1.3 1.3a16 16 0 0 0 5.64 5.64l1.3-1.3a2 2 0 0 1 1.76-.57l3 .45A2 2 0 0 1 22 16.92Z"/></svg>438-229-9722</a>
+    </div>
+    <div class="heroBadges"><span>Service résidentiel et commercial</span><span>Assurance cargo</span><span>Soumission gratuite</span></div>
+  </div>
+  <button type="button" id="cinemaControl" class="cinemaControl" hidden data-paused="true" aria-label="Lire la vidéo d’arrière-plan">
+    <svg class="pauseIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+    <svg class="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4v16l13-8z"/></svg>
+    <span>Lire la vidéo</span>
+  </button>
   <script>
     (function () {
       var video = document.getElementById('moventraHeroVideo');
-      if (!video || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      video.defaultMuted = true;
-      video.muted = true;
-      var started = false;
-      function start() {
-        if (started) return;
-        started = true;
-        video.play().catch(function () {});
+      var control = document.getElementById('cinemaControl');
+      var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (!video || !control || motion.matches) return;
+      var source = video.querySelector('source');
+      var pausedByUser = !!(navigator.connection && navigator.connection.saveData);
+      var visible = true;
+      var loaded = false;
+      function state() {
+        var paused = video.paused;
+        control.dataset.paused = String(paused);
+        control.querySelector('span').textContent = paused ? 'Lire la vidéo' : 'Pause vidéo';
+        control.setAttribute('aria-label', paused ? 'Lire la vidéo d’arrière-plan' : 'Mettre la vidéo d’arrière-plan en pause');
       }
+      function play() {
+        if (motion.matches || pausedByUser || !visible || document.hidden) return;
+        if (!loaded) {
+          source.src = source.dataset.src;
+          video.load();
+          loaded = true;
+        }
+        video.defaultMuted = true; video.muted = true;
+        video.play().catch(state);
+      }
+      control.hidden = false;
+      video.addEventListener('play', state);
+      video.addEventListener('pause', state);
+      video.addEventListener('error', function () { control.hidden = true; video.style.display = 'none'; });
+      control.addEventListener('click', function () {
+        if (video.paused) { pausedByUser = false; play(); }
+        else { pausedByUser = true; video.pause(); }
+      });
+      document.addEventListener('visibilitychange', function () { if (document.hidden) video.pause(); else play(); });
       if ('IntersectionObserver' in window) {
-        var observer = new IntersectionObserver(function (entries) {
-          if (entries.some(function (entry) { return entry.isIntersecting; })) { observer.disconnect(); start(); }
-        }, { threshold: 0.25 });
-        observer.observe(video);
-      } else start();
+        new IntersectionObserver(function (entries) {
+          visible = entries[0].isIntersecting;
+          if (visible) play(); else video.pause();
+        }, { threshold: 0.12 }).observe(document.getElementById('accueil'));
+      } else play();
+      if (motion.addEventListener) motion.addEventListener('change', function () {
+        if (motion.matches) { video.pause(); control.hidden = true; }
+        else { control.hidden = false; play(); }
+      });
     })();
   </script>
 </section>
