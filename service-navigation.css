@@ -1,0 +1,28 @@
+/* Service submenu — common to the homepage and service pages */
+.mvHeader .desktopNav>.mvServicesDrop{position:relative;align-self:stretch;display:flex;align-items:stretch;min-width:0}
+.mvServicesDrop>summary,.mvDrawerLinks>.mvServiceMenu>summary{list-style:none;cursor:pointer}
+.mvServicesDrop>summary::-webkit-details-marker,.mvDrawerLinks>.mvServiceMenu>summary::-webkit-details-marker{display:none}
+.mvHeader .desktopNav>.mvServicesDrop>summary{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:13px;font-weight:650;color:#34465c;position:relative}
+.mvHeader .mvServicesDrop>summary:after{content:"";position:absolute;bottom:17px;left:0;right:0;height:2px;background:#b49a68;transform:scaleX(0);transition:transform .2s}
+.mvHeader .mvServicesDrop[open]>summary:after,.mvHeader .mvServicesDrop>summary:hover:after,.mvHeader .mvServicesDrop>summary[aria-current]:after{transform:scaleX(1)}
+.mvHeader .mvServicesDrop[open]>summary,.mvHeader .mvServicesDrop>summary[aria-current]{color:#1149b6}
+.mvChevron{flex:none;transition:transform .2s}
+details[open]>summary .mvChevron{transform:rotate(180deg)}
+.mvServicesDrop>.mvSubmenu{display:none}
+.mvServicesDrop[open]>.mvSubmenu{display:grid;position:absolute;top:100%;left:-20px;width:318px;max-width:calc(100vw - 32px);padding:8px;background:#fff;border:1px solid #dfe5eb;border-top:2px solid #b49a68;border-radius:0 0 9px 9px;box-shadow:0 16px 38px #0b1c3526;z-index:45}
+.mvHeader .desktopNav .mvSubmenu a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;height:auto;padding:10px 12px;font-size:13px;white-space:normal;line-height:1.35;border-radius:5px}
+.mvHeader .desktopNav .mvSubmenu a:after{display:none}
+.mvSubmenu a:hover,.mvSubmenu a[aria-current="page"]{background:#f3f0e9;color:#14243c}
+.mvSubmenu a svg{flex:none;color:#927645}
+.mvSubmenu .mvAllServices{font-weight:750;border-bottom:1px solid #e5e9ef;margin-bottom:4px}
+.mvDrawerLinks>.mvServiceMenu{margin:0;padding:0;border-bottom:1px solid #e5e9ef}
+.mvDrawerLinks>.mvServiceMenu>summary{display:flex;justify-content:flex-start;gap:14px;align-items:center;min-height:54px;font-size:17px;font-weight:650;padding:15px 0}
+.mvDrawerLinks>.mvServiceMenu>summary .mvNavNo{font-size:11px;color:#79633e;font-weight:650;transform:none}
+.mvDrawerLinks>.mvServiceMenu>summary .mvChevron{margin-left:auto;color:#927645}
+.mvDrawerLinks>.mvServiceMenu>.mvSubmenu{padding:0 0 10px 24px;gap:0}
+.mvDrawerLinks>.mvServiceMenu:not([open])>.mvSubmenu{display:none}
+.mvDrawerLinks>.mvServiceMenu>.mvSubmenu a{min-height:44px;font-size:13px;line-height:1.4;padding:10px 8px;border-bottom:0;border-radius:4px;gap:7px}
+.mvDrawerLinks>.mvServiceMenu>.mvSubmenu .mvAllServices{border-bottom:1px solid #e5e9ef;border-radius:0}
+.mvServicesDrop>summary:focus-visible,.mvServiceMenu>summary:focus-visible{outline:2px solid #927645;outline-offset:3px}
+@media(max-width:1160px){.mvHeader .desktopNav>.mvServicesDrop>summary{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.mvChevron,.mvHeader .mvServicesDrop>summary:after{transition:none}}
