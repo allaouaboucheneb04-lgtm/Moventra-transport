@@ -52,3 +52,19 @@
 /* Same footer on every public Moventra page; no repeated promotional band. */
 .mvFooter .mvFooterGrid{padding-top:24px;padding-bottom:24px}
 @media(max-width:600px){.mvFooter .mvFooterGrid{padding:18px 0}.mvFooter .mvFooterBack{min-height:40px}}
+
+/* Leave footer links and copyright clear of floating shortcuts. */
+body.mvFooterInView .whatsappFloat{visibility:hidden!important;pointer-events:none!important}
+.mvFooter .mvFooterSocial{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;min-width:0}
+.mvFooter .mvFooterSocial a{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;border:1px solid #ffffff30;border-radius:6px;padding:6px 9px;white-space:nowrap;font-size:11px}
+.mvFooter .mvFooterSocial svg{width:15px;height:15px;margin:0}
+.mvFooter .mvFooterBottom>span{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+@media(max-width:600px){
+.mvFooter .mvFooterGrid{gap:9px;padding:15px 0}
+.mvFooter .mvFooterContact>a{min-height:36px;padding:5px 0}
+.mvFooter .mvFooterSocial{gap:6px;margin-top:7px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.mvFooter .mvFooterSocial a{padding:6px 3px;gap:4px;white-space:normal;overflow-wrap:normal}
+.mvFooter .mvFooterSocial a span{min-width:0}
+.mvFooter .mvFooterBottom{white-space:normal;gap:2px;padding:10px 0 10px}
+}
+@media(max-width:340px){.mvFooter .mvFooterSocial a{font-size:10px}.mvFooter .mvFooterSocial svg{width:13px;height:13px}}
