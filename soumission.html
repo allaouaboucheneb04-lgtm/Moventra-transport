@@ -314,7 +314,33 @@ footer{background:#0b1c35}.footerBrand img{border-radius:8px}
 .bottomBar a svg{flex:none;width:20px;height:20px}
 @media(max-width:350px){.bottomBar a{gap:6px;font-size:14px}}
 </style>
-<style id="mv-quote-page-shell">.mvQuoteBreadcrumb{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:0 auto;padding:20px 0 4px;width:min(1240px,88vw);font-size:13px;color:#59697d}.mvQuoteBreadcrumb a{color:#244c78}.mvQuoteHeading{width:min(1240px,88vw);margin:12px auto 0;font-size:clamp(30px,4vw,52px);letter-spacing:-.04em;line-height:1.15;color:#14243c}.mvQuotePage{padding-bottom:20px}@media(max-width:600px){.mvQuoteBreadcrumb,.mvQuoteHeading{width:calc(100% - 40px)}.mvQuoteBreadcrumb{padding-top:16px}.mvQuoteHeading{margin-top:8px}}</style>
+<style id="mv-quote-page-shell">
+.mvQuotePage{background:#f7f9fc;padding:0 0 36px}
+.mvQuoteBreadcrumb{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:0 auto;padding:20px 0 4px;width:min(1240px,88vw);font-size:13px;color:#59697d}
+.mvQuoteBreadcrumb a{color:#244c78}
+.mvQuoteHeading{width:min(1240px,88vw);margin:8px auto 0;font-size:clamp(30px,4vw,48px);letter-spacing:-.04em;line-height:1.15;color:#14243c}
+.mvQuotePage #soumission.quoteSection{max-width:calc(1240px + 12vw);margin:0 auto;padding:26px 6vw 36px;gap:32px;align-items:start;scroll-margin-top:calc(var(--mv-header-height,108px) + 130px)}
+.mvQuotePage .quoteIntro .eyebrow{display:none}
+.mvQuotePage .quoteIntro h2{font-size:clamp(24px,2.5vw,34px);margin:0 0 12px}
+.mvQuotePage .quoteIntro p{font-size:15px;line-height:1.6;margin:0}
+.mvQuotePage .contactCards{margin-top:20px}
+.mvQuotePage .contactCards a{padding:14px}
+@media(max-width:900px){
+.mvQuotePage #soumission.quoteSection{display:flex;flex-direction:column;padding:16px 6vw 30px;gap:24px;scroll-margin-top:calc(var(--mv-header-height,100px) + 135px)}
+.mvQuotePage .quoteForm{order:0;width:100%}
+.mvQuotePage .quoteIntro{order:1;width:100%}
+}
+@media(max-width:600px){
+.mvQuoteBreadcrumb,.mvQuoteHeading{width:calc(100% - 40px)}
+.mvQuoteBreadcrumb{padding-top:12px;font-size:11px}
+.mvQuoteHeading{margin-top:6px;font-size:30px}
+.mvQuotePage #soumission.quoteSection{padding:14px 20px 24px;gap:22px;scroll-margin-top:calc(var(--mv-header-height,70px) + 125px)}
+.mvQuotePage .contactCards{margin-top:14px;gap:8px}
+.mvQuotePage .contactCards a{padding:12px;font-size:14px}
+.mvQuotePage .quoteIntro h2{font-size:24px}
+.mvQuotePage .quoteIntro p{font-size:14px}
+}
+</style>
 </head>
 <body id="haut">
 <header class="header mvHeader">
