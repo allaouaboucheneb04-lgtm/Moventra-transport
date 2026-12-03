@@ -346,6 +346,36 @@ footer{background:#0b1c35}.footerBrand img{border-radius:8px}
 .mvQuotePage .quoteIntro p{font-size:14px}
 }
 </style>
+<style id="mv-quote-spacing">
+/* Compact dedicated quote page; keep all fields, inventory and submission logic. */
+.mvQuoteBreadcrumb,.mvQuoteLead{width:min(1040px,calc(100% - 40px))}
+.mvQuoteBreadcrumb{padding-top:12px}
+.mvQuoteLead{margin-top:12px}
+.mvQuotePage{padding-bottom:0}
+.mvQuotePage #soumission.quoteSection{display:flex;flex-direction:column;align-items:stretch;width:min(1040px,calc(100% - 40px));max-width:none;padding:18px 0 24px;gap:24px}
+.mvQuotePage .quoteForm{order:0;width:100%;position:relative}
+.mvQuotePage .quoteIntro{order:1;width:100%}
+.mvQuotePage .quoteIntro .contactCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mvQuotePage #formStatus{margin:0}
+.mvQuotePage #formStatus:empty{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mvQuotePage ~ .mvFooter .mvFooterTop{display:none}
+.mvQuotePage ~ .mvFooter .mvFooterGrid{padding-top:28px;padding-bottom:28px}
+@media(max-width:600px){
+ .mvQuoteBreadcrumb{padding-top:10px}
+ .mvQuoteLead{margin-top:10px}
+ .mvQuoteKicker{margin-bottom:6px}
+ .mvQuoteDescription{margin-top:8px}
+ .mvQuotePage #soumission.quoteSection{padding:12px 0 20px;gap:18px}
+ .mvQuotePage #quoteForm{gap:12px}
+ .mvQuotePage .inventoryHeader{margin-bottom:12px}
+ .mvQuotePage .inventoryHeader h3{font-size:20px;line-height:1.25}
+ .mvQuotePage .inventoryHeader p{font-size:14px;line-height:1.5}
+ .mvQuotePage .inventoryGrid{gap:10px}
+ .mvQuotePage .formHelpText{font-size:13px;line-height:1.5;padding:12px;margin-top:0}
+ .mvQuotePage .quoteIntro .contactCards{grid-template-columns:minmax(0,1fr);gap:8px}
+ .mvQuotePage ~ .mvFooter .mvFooterGrid{padding-top:22px;padding-bottom:22px}
+}
+</style>
 </head>
 <body id="haut">
 <header class="header mvHeader">
