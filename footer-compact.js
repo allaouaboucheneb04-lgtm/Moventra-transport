@@ -1,0 +1,1 @@
+(function(){const mq=matchMedia('(max-width:600px)');const folds=[...document.querySelectorAll('.mvFooterFold')];function sync(){folds.forEach(d=>{d.open=!mq.matches;});}sync();if(mq.addEventListener)mq.addEventListener('change',sync);else if(mq.addListener)mq.addListener(sync);})();
